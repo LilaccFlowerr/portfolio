@@ -1,0 +1,120 @@
+/* One framed screen: a thin double rule with a diamond on each corner. */
+.file-screen {
+  position: relative;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  margin-top: 48px;
+  border: 1px solid var(--edge);
+  outline: 1px solid var(--line);
+  outline-offset: 5px;
+}
+.file-screen::before, .file-screen::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  rotate: 45deg;
+  background: var(--accent);
+  border: 1px solid var(--edge);
+}
+.file-screen::before { top: -6px; left: -6px; }
+.file-screen::after { right: -6px; bottom: -6px; }
+
+/* The list of files */
+.file-index { display: flex; flex-direction: column; border-right: 1px solid var(--line); padding: 14px 0; }
+.file-entry {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 18px;
+  text-align: left;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  color: var(--soft);
+}
+.file-entry:hover { color: var(--text); background: var(--folder); }
+.file-entry[aria-selected='true'] {
+  color: var(--text);
+  background: linear-gradient(90deg, var(--folder), transparent);
+}
+.file-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  rotate: 45deg;
+  border: 1px solid var(--edge);
+  font-family: var(--display);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.file-mark > span { rotate: -45deg; }
+.file-entry[aria-selected='true'] .file-mark { background: var(--accent); color: var(--on-accent); }
+
+/* The open file */
+.file-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  min-width: 0;
+  animation: file-open 0.35s var(--out);
+}
+@keyframes file-open { from { opacity: 0; translate: 14px 0; } }
+.file-exhibit { position: relative; align-self: center; padding: clamp(14px, 2.4vw, 32px); }
+/* Two thin rings behind the object. */
+.file-exhibit::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: clamp(14px, 2.4vw, 32px) clamp(14px, 2.4vw, 32px) auto;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  outline: 1px dashed var(--line);
+  outline-offset: -12px;
+  pointer-events: none;
+}
+.file-exhibit figcaption {
+  margin-top: 14px;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  color: var(--soft);
+}
+.file-report { align-self: center; padding: clamp(22px, 3vw, 44px) clamp(18px, 3vw, 44px) clamp(22px, 3vw, 44px) 0; }
+.file-status { display: flex; align-items: center; gap: 10px; font-size: 0.86rem; font-weight: 600; color: var(--link); }
+.file-status i { width: 6px; height: 6px; rotate: 45deg; background: currentColor; }
+.file-status[data-status='Cold case'] { color: var(--soft); }
+.file-report h3 {
+  margin: 10px 0 10px;
+  font-family: var(--serif);
+  font-size: clamp(2.1rem, 3.6vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+.file-hook { font-family: var(--serif); font-size: 1.18rem; line-height: 1.45; text-wrap: pretty; }
+.file-report dl { margin: 24px 0 26px; border-top: 1px solid var(--edge); }
+.file-report dl > div { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.file-report dt { font-family: var(--serif); color: var(--link); }
+
+@media (max-width: 1100px) {
+  .file-record { grid-template-columns: minmax(0, 1fr); }
+  .file-exhibit { width: min(100%, 520px); justify-self: center; }
+  .file-report { padding: 4px clamp(18px, 4vw, 44px) 30px; }
+}
+@media (max-width: 860px) {
+  .file-screen { grid-template-columns: minmax(0, 1fr); margin-top: 36px; }
+  /* A row of numbered diamonds; the open file shows the name. */
+  .file-index { flex-direction: row; justify-content: space-between; border-right: 0; border-bottom: 1px solid var(--line); padding: 8px 8px; }
+  .file-entry { justify-content: center; width: 52px; height: 52px; padding: 0; background: none; }
+  .file-entry:hover, .file-entry[aria-selected='true'] { background: none; }
+  .file-mark { width: 34px; height: 34px; }
+  .file-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .file-record { animation: none; }
+}
+
+/* The lamp's floor fades out inside the rings instead of ending in a square. */
+.file-exhibit .evidence-art { -webkit-mask-image: radial-gradient(circle closest-side, #000 82%, #0000 100%); mask-image: radial-gradient(circle closest-side, #000 82%, #0000 100%); }

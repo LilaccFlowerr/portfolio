@@ -1,6 +1,6 @@
 import { Eggs } from './eggs'
 import { Activity } from './sections/Activity'
-import { Cases } from './sections/Cases'
+import { CasePalace } from './sections/CasePalace'
 import { Closing } from './sections/Closing'
 import { Hero } from './sections/Hero'
 import { Suspect } from './sections/Suspect'
@@ -30,7 +30,7 @@ const App = () => (
     </header>
     <main>
       <Hero />
-      <Cases />
+      <CasePalace />
       <Suspect />
       <Activity />
     </main>

@@ -1,4 +1,4 @@
-import { createSignal } from 'solid-js'
+import { createEffect, createSignal } from 'solid-js'
 import { createFrameLoop, DitherShader } from '@/lib/dither'
 import type { Exhibit } from '../data'
 import { EVIDENCE } from '../shaders/evidence'
@@ -8,12 +8,13 @@ import { createTurn } from '../turn'
 const FRONT = -0.55
 
 /** An object under a lamp. The pointer moves the lamp, dragging turns the object. */
-export const Evidence = (props: { exhibit: Exhibit; label: string }) => {
+export const Evidence = (props: { exhibit: Exhibit; label: string; cell?: number; onTurn?: (angle: number) => void }) => {
   const [stage, setStage] = createSignal<HTMLElement>()
   const [lamp, setLamp] = createSignal<readonly [number, number]>([-0.5, 0.2])
   const [develop, setDevelop] = createSignal(0)
   const [sway, setSway] = createSignal(0)
   const turn = createTurn()
+  createEffect(() => props.onTurn?.(turn.angle()))
   let aim: readonly [number, number] | null = null
 
   createFrameLoop(
@@ -72,7 +73,7 @@ export const Evidence = (props: { exhibit: Exhibit; label: string }) => {
         class="evidence-art"
         field={EVIDENCE[props.exhibit]}
         matrix="bayer8"
-        cell={2}
+        cell={props.cell ?? 2}
         palette={['--d0', '--d1', '--d2', '--d3']}
         uniforms={{ turn: FRONT + turn.angle() + sway(), lamp: lamp(), develop: develop(), flip: flip() }}
       />

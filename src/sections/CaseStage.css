@@ -1,0 +1,120 @@
+main > section.cases.stage-section { max-width: none; padding: 64px 0 0; scroll-margin-top: -8px; }
+
+/* The exhibit is the whole screen; everything else sits on top of it. */
+.stage {
+  position: relative;
+  height: calc(100svh - 56px);
+  min-height: 600px;
+  overflow: clip;
+  border-block: 2px solid var(--edge);
+}
+.stage-art, .stage-art .evidence { position: absolute; inset: 0; }
+.stage-art .evidence { aspect-ratio: auto; }
+
+.stage-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 8px 34px 9px 20px;
+  background: var(--accent);
+  color: var(--on-accent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-style: italic;
+  font-size: 1.15rem;
+}
+.stage-caption {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  max-width: 45%;
+  background: var(--paper);
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Name and facts: slanted slabs that slide in one after another. */
+.stage-info {
+  position: absolute;
+  top: 70px;
+  bottom: 70px;
+  left: clamp(16px, 4vw, 56px);
+  right: clamp(16px, 4vw, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 330px);
+  grid-template-rows: 1fr auto auto auto;
+  column-gap: 40px;
+  align-items: end;
+  pointer-events: none;
+  touch-action: pan-y;
+}
+.stage-info > * { grid-column: 1; justify-self: start; animation: slab-in 0.5s var(--out) backwards; }
+.stage-status, .stage-name, .stage-hook, .stage-info a, .stage-info dl { pointer-events: auto; user-select: none; }
+.stage-status { grid-row: 2; transform: skewX(var(--lean)); background: var(--accent); color: var(--on-accent); padding: 4px 14px; font-weight: 800; }
+.stage-status > span { display: block; transform: skewX(calc(var(--lean) * -1)); }
+.stage-name {
+  grid-row: 3;
+  margin: 8px 0 10px;
+  font-size: clamp(3rem, 8vw, 7.5rem);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-style: italic;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+  animation-delay: 0.06s;
+  /* A hard offset shadow keeps the name readable over the dots. */
+  text-shadow: 4px 4px 0 var(--paper), -2px -2px 0 var(--paper), 2px -2px 0 var(--paper), -2px 2px 0 var(--paper);
+}
+.stage-hook { grid-row: 4; max-width: 30em; font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.5; animation-delay: 0.12s; }
+.stage-hook > span { background: var(--paper); padding: 2px 8px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.stage-info dl { grid-column: 2; grid-row: 1 / 4; align-self: center; justify-self: stretch; display: grid; gap: 12px; animation: none; }
+.stage-info dl > div {
+  border: 2px solid var(--edge);
+  background: var(--paper);
+  transform: skewX(var(--lean));
+  animation: slab-in 0.5s 0.16s var(--out) backwards;
+}
+.stage-info dl > div:nth-child(2) { animation-delay: 0.22s; }
+.stage-info dl > div:nth-child(3) { animation-delay: 0.28s; }
+.stage-info dt { width: max-content; background: var(--text); color: var(--paper); padding: 1px 16px; font-weight: 800; font-size: 0.82rem; }
+.stage-info dt > span, .stage-info dd { display: block; transform: skewX(calc(var(--lean) * -1)); }
+.stage-info dd { padding: 7px 18px 9px; font-weight: 550; line-height: 1.4; }
+.stage-info a { grid-column: 2; grid-row: 4; }
+@keyframes slab-in { from { translate: 60px 0; opacity: 0; } }
+
+.stage-nav {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  height: 54px;
+  background: var(--paper);
+  border-top: 2px solid var(--edge);
+}
+.stage-nav [role='tablist'] { display: flex; align-items: center; }
+.stage-nav [role='tab'] { display: grid; place-items: center; width: 40px; height: 44px; }
+.stage-nav i { width: 14px; height: 20px; transform: skewX(var(--lean)); border: 2px solid var(--edge); }
+.stage-nav [aria-selected='true'] i { width: 28px; background: var(--accent); }
+.stage-step { width: 72px; background: var(--accent); color: var(--on-accent); font-size: 2rem; font-weight: 800; line-height: 1; }
+.stage-step:first-child { clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+.stage-step:last-child { clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%); }
+
+/* Phones: exhibit on top, facts underneath. */
+@media (max-width: 860px) {
+  .stage { height: auto; min-height: calc(100svh - 56px); }
+  /* Stays within thumb reach while the facts scroll past. */
+  .stage-nav { position: sticky; inset: auto 0 0; }
+  .stage-art { inset: 0 0 auto; height: 52svh; }
+  .stage-caption { top: calc(52svh - 62px); max-width: 80%; }
+  .stage-info { position: relative; inset: auto; display: flex; flex-direction: column; align-items: flex-start; margin-top: calc(52svh - 34px); padding: 0 16px 22px; pointer-events: auto; }
+  .stage-name { font-size: clamp(2.6rem, 13vw, 4.4rem); }
+  .stage-info dl { align-self: stretch; margin: 18px 0; }
+  .stage-info dl > div { margin-inline: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-info > *, .stage-info dl > div { animation: none; }
+}
