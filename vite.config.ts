@@ -11,6 +11,8 @@ const targets = browserslistToTargets(
 )
 
 export default defineConfig({
+  // Relative paths, so the build works under /<repo>/ on GitHub Pages too.
+  base: './',
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
