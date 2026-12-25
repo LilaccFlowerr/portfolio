@@ -3,7 +3,8 @@ import { createFrameLoop, DitherShader } from '@/lib/dither'
 import { GITHUB } from '../data'
 import { createPointer } from '../pointer'
 import { WATCH_FIELD } from '../shaders/watch'
-import { flip, shift, toggleShift } from '../theme'
+import { flip, shift } from '../theme'
+import { createTurn } from '../turn'
 
 const TAU = Math.PI * 2
 type V3 = readonly [number, number, number]
@@ -24,8 +25,8 @@ export const Hero = () => {
 
   let x = 0
   let y = 0
-  // Turns still to unwind after a click on the watch, in radians.
-  let spin = 0
+  const turn = createTurn({ home: true })
+  const [lamp, setLamp] = createSignal<readonly [number, number]>([0, 0])
 
   onMount(() => {
     const query = matchMedia('(max-width: 860px)')
@@ -39,22 +40,17 @@ export const Hero = () => {
       const ease = 1 - Math.exp(-delta * 4)
       x += (pointer()[0] - x) * ease
       y += (pointer()[1] - y) * ease
-      spin *= Math.exp(-delta * 2.6)
-      if (spin < 0.002) spin = 0
+      turn.step(delta)
+      setLamp([x, y])
       setHands(angles())
       setPose([
         0.1 - y * 0.24,
-        -0.42 + x * 0.55 + Math.sin(time * 0.5) * 0.09 + spin,
+        -0.42 + x * 0.55 + Math.sin(time * 0.5) * 0.09 - turn.angle(),
         Math.sin(time * 0.9) * 0.035 + x * 0.03,
       ])
     },
     { target: stage },
   )
-
-  const wind = () => {
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) spin = TAU
-    toggleShift()
-  }
 
   return (
     <section class="hero" id="top" ref={setStage}>
@@ -67,15 +63,23 @@ export const Hero = () => {
         uniforms={{
           handAngles: hands(),
           watchPose: pose(),
+          lamp: lamp(),
           flip: flip(),
           watchCenter: narrow() ? [0.5, 0.56] : [0.7, 0.43],
           watchScale: narrow() ? 0.86 : 0.76,
         }}
       />
-      <button class="hero-wind" type="button" onClick={wind}>
-        <span class="hint">
-          {shift() === 'night' ? 'Wind the watch to morning' : 'Wind the watch back to night'}
-        </span>
+      <button
+        class="hero-wind"
+        type="button"
+        aria-label="Spin the watch"
+        data-held={turn.held()}
+        {...turn.bind}
+        onClick={() => {
+          if (!turn.dragged()) turn.by(TAU)
+        }}
+      >
+        <span class="hint">Give it a spin</span>
       </button>
       <div class="hero-copy">
         <p class="slab">

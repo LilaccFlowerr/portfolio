@@ -4,6 +4,7 @@ import { GITHUB } from '../data'
 import { createPointer } from '../pointer'
 import { CITY_FIELD } from '../shaders/city'
 import { flip, shift, toggleShift } from '../theme'
+import { Title } from './Title'
 
 export const Closing = () => {
   const [stage, setStage] = createSignal<HTMLElement>()
@@ -25,7 +26,7 @@ export const Closing = () => {
         uniforms={{ cityShift: drift(), flip: flip() }}
       />
       <div class="closing-copy">
-        <h2 class="title">Got a tip?</h2>
+        <Title>Got a tip?</Title>
         <p class="story">Leave it on GitHub. The window is usually lit.</p>
         <div class="actions">
           <a class="btn btn-fill" href={GITHUB} target="_blank" rel="noreferrer">

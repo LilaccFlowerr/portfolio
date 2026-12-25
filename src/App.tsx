@@ -15,7 +15,7 @@ const App = () => (
       <nav aria-label="Sections">
         <a href="#cases">Cases</a>
         <a href="#suspect">Suspect</a>
-        <a href="#activity">Activity</a>
+        <a href="#activity" class="nav-extra">Activity</a>
       </nav>
       <button
         class="shift"
@@ -25,8 +25,7 @@ const App = () => (
         aria-label="Morning theme"
         onClick={toggleShift}
       >
-        <span data-on={shift() === 'night'}>Night</span>
-        <span data-on={shift() === 'morning'}>Morning</span>
+        <i class="orb" />
       </button>
     </header>
     <main>

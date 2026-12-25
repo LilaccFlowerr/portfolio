@@ -4,16 +4,22 @@ import { FETCH } from '../data'
 import { say } from '../eggs'
 import { CAT_FIELD } from '../shaders/cat'
 import { flip, shift } from '../theme'
+import { Interrogation } from './Interrogation'
+import { Title } from './Title'
 
 const clock = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
 
 export const Suspect = () => {
   const [portrait, setPortrait] = createSignal<HTMLDivElement>()
   const [look, setLook] = createSignal<readonly [number, number]>([0, 0])
+  const [talk, setTalk] = createSignal(0)
+  const [mood, setMood] = createSignal(0)
   const [time, setTime] = createSignal(clock())
   const timer = setInterval(() => setTime(clock()), 5000)
 
   // The eyes aim at the pointer itself, wherever the card is on screen.
+  let talking = false
+  let wary = false
   let mouse: readonly [number, number] | null = null
   let x = 0
   let y = 0
@@ -25,7 +31,11 @@ export const Suspect = () => {
   })
 
   createFrameLoop(
-    (_, delta) => {
+    (now, delta) => {
+      const settle = 1 - Math.exp(-delta * 14)
+      const mouth = talking ? 0.5 + 0.5 * Math.sin(now * 21) * Math.sin(now * 7.3) : 0
+      setTalk(talk() + (mouth - talk()) * settle)
+      setMood(mood() + ((wary ? 1 : 0) - mood()) * settle)
       const box = portrait()?.getBoundingClientRect()
       if (!box || !mouse) return
       const dx = (mouse[0] - box.left - box.width / 2) / 320
@@ -41,7 +51,7 @@ export const Suspect = () => {
 
   return (
     <section class="suspect" id="suspect">
-      <h2 class="title">The suspect</h2>
+      <Title>The suspect</Title>
       <div class="fetch">
         <div class="mugshot" ref={setPortrait}>
           <DitherShader
@@ -49,7 +59,7 @@ export const Suspect = () => {
             field={CAT_FIELD}
             cell={3}
             palette={['--d0', '--d1', '--d2', '--d3']}
-            uniforms={{ look: look(), flip: flip() }}
+            uniforms={{ look: look(), talk: talk(), mood: mood(), flip: flip() }}
             role="img"
             aria-hidden={false}
             aria-label="Portrait of a cat in a fedora in front of the moon"
@@ -85,12 +95,13 @@ export const Suspect = () => {
             </For>
           </div>
         </div>
+        <Interrogation
+          onTalk={(speaks, suspicious) => {
+            talking = speaks
+            wary = suspicious
+          }}
+        />
       </div>
-      <p class="story statement">
-        “I make interfaces that look like they were printed at three in the morning. I like small tools,
-        loud type and shaders that have no business running in a browser. I will not be taking questions
-        about the cat.”
-      </p>
     </section>
   )
 }

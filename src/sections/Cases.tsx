@@ -1,41 +1,15 @@
-import { createSignal, For, Match, Show, Switch } from 'solid-js'
-import { Contours } from '@/components/dithercn/contours'
-import { Galaxy } from '@/components/dithercn/galaxy'
-import { Moire } from '@/components/dithercn/moire'
-import { Ridgelines } from '@/components/dithercn/ridgelines'
-import { Tunnel } from '@/components/dithercn/tunnel'
-import type { DitherPalette } from '@/lib/dither'
-import { CASES, type Case, type Visual } from '../data'
-
-const INKS: DitherPalette = ['--d0', '--d1', '--d2', '--d3']
-
-const Exhibit = (props: { visual: Visual }) => (
-  <Switch>
-    <Match when={props.visual === 'moire'}>
-      <Moire class="photo-art" />
-    </Match>
-    <Match when={props.visual === 'galaxy'}>
-      <Galaxy class="photo-art" />
-    </Match>
-    <Match when={props.visual === 'contours'}>
-      <Contours class="photo-art" palette={INKS} />
-    </Match>
-    <Match when={props.visual === 'tunnel'}>
-      <Tunnel class="photo-art" palette={INKS} />
-    </Match>
-    <Match when={props.visual === 'ridgelines'}>
-      <Ridgelines class="photo-art" palette={INKS} />
-    </Match>
-  </Switch>
-)
+import { createSignal, For, Show } from 'solid-js'
+import { CASES, type Case } from '../data'
+import { Evidence } from './Evidence'
+import { Title } from './Title'
 
 const Dossier = (props: { file: Case }) => (
   <article class="dossier" id="dossier" role="tabpanel" aria-labelledby={`tab-${props.file.id}`}>
     <div class="folder-tab">Case {props.file.id}</div>
     <div class="folder">
       <figure class="photo">
-        <Exhibit visual={props.file.visual} />
-        <figcaption>{props.file.exhibit}</figcaption>
+        <Evidence exhibit={props.file.exhibit} label={props.file.caption} />
+        <figcaption>{props.file.caption}</figcaption>
       </figure>
       <div class="report">
         <h3>{props.file.name}</h3>
@@ -76,7 +50,10 @@ export const Cases = () => {
 
   return (
     <section class="cases" id="cases">
-      <h2 class="title">Case files</h2>
+      <div class="cases-head">
+        <Title>Case files</Title>
+        <p class="story">Pick up the evidence and turn it around. Your pointer holds the lamp.</p>
+      </div>
       <div class="cases-grid">
         <div class="case-list" role="tablist" aria-label="Projects" onKeyDown={onKeyDown}>
           <For each={CASES}>

@@ -1,4 +1,5 @@
-/** The suspect: a cat in a fedora in front of the moon. Eyes follow `look`. */
+/** The suspect: a cat in a fedora in front of the moon. Eyes follow `look`,
+ * `talk` opens the mouth and `mood` narrows the eyes. */
 export const CAT_FIELD = `
 float ell(vec2 p, vec2 r) { return (length(p / r) - 1.0) * min(r.x, r.y); }
 
@@ -53,18 +54,20 @@ float field(vec2 uv, vec2 res, float t) {
   l = lay(l, ell(hat - vec2(0.0, -0.03), vec2(0.66, 0.085)), 0.08 + rim * 0.7);
 
   // eyes
-  float blink = 1.0 - 0.94 * step(0.985, sin(t * 1.3 + 0.6));
+  float shut = step(0.985, sin(t * 1.3 + 0.6));
+  float blink = (1.0 - 0.5 * mood) * (1.0 - shut) + 0.06 * shut;
   vec2 g = look * vec2(0.06, 0.05);
   for (int i = 0; i < 2; i++) {
     float side = i == 0 ? -1.0 : 1.0;
     vec2 q = h - vec2(side * 0.24, -0.09);
     l = lay(l, ell(q, vec2(0.135, 0.13 * blink)), 1.0);
-    if (blink > 0.5) {
-      l = lay(l, ell(q - g, vec2(0.045, 0.1)), 0.0);
+    if (blink > 0.2) {
+      l = lay(l, max(ell(q - g, vec2(0.045, 0.1)), ell(q, vec2(0.135, 0.13 * blink))), 0.0);
       l = lay(l, length(q - g - vec2(0.008, 0.045)) - 0.02, 1.0);
     }
   }
   l = lay(l, tri(h, vec2(-0.045, -0.235), vec2(0.045, -0.235), vec2(0.0, -0.285)), 0.95);
+  if (talk > 0.05) l = lay(l, ell(h - vec2(0.0, -0.36), vec2(0.06, 0.055 * talk)), 0.95);
   for (int i = 0; i < 2; i++) {
     vec2 q = vec2(abs(h.x), h.y + 0.26 + float(i) * 0.07);
     float w = abs(q.y + (q.x - 0.3) * (0.12 * float(i) - 0.06));

@@ -4,7 +4,8 @@
  */
 export const GITHUB = 'https://github.com/LilaccFlowerr'
 
-export type Visual = 'moire' | 'galaxy' | 'contours' | 'tunnel' | 'ridgelines'
+/** The object on the table for each case. Shaders live in shaders/evidence.ts. */
+export type Exhibit = 'bayer' | 'tram' | 'radio' | 'weight' | 'handheld'
 
 export interface Case {
   id: string
@@ -14,8 +15,8 @@ export interface Case {
   method: string
   verdict: string
   stamp: 'Open' | 'Solved' | 'Cold case'
-  exhibit: string
-  visual: Visual
+  exhibit: Exhibit
+  caption: string
   href?: string
 }
 
@@ -28,8 +29,8 @@ export const CASES: Case[] = [
     method: 'SolidJS, WebGL, TypeScript',
     verdict: 'A component library that dithers everything it touches, this page included.',
     stamp: 'Open',
-    exhibit: 'Interference pattern, lifted from the scene',
-    visual: 'moire',
+    exhibit: 'bayer',
+    caption: 'The murder weapon: a 4 by 4 Bayer matrix',
     href: 'https://github.com/Mvkweb/dither-sdk',
   },
   {
@@ -40,8 +41,8 @@ export const CASES: Case[] = [
     method: 'TypeScript, open transit data',
     verdict: 'A tiny departure board that tells you when to start running.',
     stamp: 'Solved',
-    exhibit: 'Tunnel below platform 2',
-    visual: 'tunnel',
+    exhibit: 'tram',
+    caption: 'Scale model, headlights still on',
   },
   {
     id: '003',
@@ -51,8 +52,8 @@ export const CASES: Case[] = [
     method: 'Web Audio, Canvas',
     verdict: 'A sound mixer where every slider is a kind of weather.',
     stamp: 'Solved',
-    exhibit: 'Recording of an empty street',
-    visual: 'ridgelines',
+    exhibit: 'radio',
+    caption: 'Radio, tuned to nothing in particular',
   },
   {
     id: '004',
@@ -62,8 +63,8 @@ export const CASES: Case[] = [
     method: 'SQLite, Rust',
     verdict: 'Notes that sink to the bottom when you stop opening them.',
     stamp: 'Cold case',
-    exhibit: 'Survey map found under the desk',
-    visual: 'contours',
+    exhibit: 'weight',
+    caption: 'Glass paperweight, found on top of everything',
   },
   {
     id: '005',
@@ -73,8 +74,8 @@ export const CASES: Case[] = [
     method: 'Luau, questionable maths',
     verdict: 'A small game about staying awake. It is winning.',
     stamp: 'Open',
-    exhibit: 'View from the roof, 03:12',
-    visual: 'galaxy',
+    exhibit: 'handheld',
+    caption: 'Handheld, still running when we got there',
   },
 ]
 
@@ -89,20 +90,36 @@ export const FETCH: [label: string, value: string][] = [
   ['Memory', '3 songs on repeat / 16 GiB'],
 ]
 
+/** The interrogation. The last question unlocks once the others are asked. */
+export const QUESTIONS: { ask: string; answer: string; wary?: boolean }[] = [
+  {
+    ask: 'What do you do?',
+    answer:
+      'I make interfaces that look like they were printed at three in the morning. Small tools, loud type, shaders that have no business running in a browser.',
+  },
+  {
+    ask: 'Why all the dots?',
+    answer:
+      'Smooth gradients have an alibi for everything. Dots are honest: up close you can see exactly how the trick works, and it still works.',
+  },
+  {
+    ask: 'Where were you at 3 am?',
+    answer: 'At my desk. Alone. The commit history will confirm it, in more detail than I would like.',
+    wary: true,
+  },
+  {
+    ask: 'What are you looking for?',
+    answer: 'Odd projects, good people, and whoever keeps renaming my variables. Leave a tip on GitHub.',
+  },
+  {
+    ask: 'So who is the cat?',
+    answer: 'What cat.',
+    wary: true,
+  },
+]
+
 export const SIGHTINGS = [
   { when: '02:14', what: 'Seen pushing to dither-sdk', note: 'Commit message read "ok now it works".' },
   { when: '01:37', what: 'Opened an issue against themselves', note: 'Closed it four minutes later.' },
   { when: '23:58', what: 'Renamed one variable, twice', note: 'Went back to the first name.' },
 ]
-
-/** Placeholder activity: a stable year of fake commits, busier at weekends. */
-export const ACTIVITY = Array.from({ length: 371 }, (_, i) => {
-  const date = new Date(Date.now() - (370 - i) * 86_400_000)
-  const roll = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1
-  const wave = 0.5 + 0.5 * Math.sin(i / 19)
-  const weekend = date.getUTCDay() % 6 === 0 ? 1.5 : 1
-  return {
-    date: date.toISOString().slice(0, 10),
-    value: roll < 0.3 ? 0 : Math.round(roll * wave * weekend * 11),
-  }
-})

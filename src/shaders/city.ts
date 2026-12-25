@@ -57,6 +57,8 @@ float field(vec2 uv, vec2 res, float t) {
         l = mix(l, mix(0.95, 1.0, flip), on);
     }
   }
-  return mix(l, 1.0 - l, flip);
+  // The top of the sky thins out into the section above.
+  float ink = mix(l, 1.0 - l, flip);
+  return ink * smoothstep(1.0, 0.8, uv.y);
 }
 `;

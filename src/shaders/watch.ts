@@ -1,7 +1,7 @@
 /**
  * A silver pocket watch on a chain, raymarched one ray per dither cell.
  * Uniforms: handAngles (hour, minute, second in radians), watchPose
- * (tilt x, turn y, swing z), flip (0 = night: light is ink, 1 = morning).
+ * (tilt x, turn y, swing z), lamp (pointer, -1 to 1), flip (0 = night: light is ink, 1 = morning).
  */
 export const WATCH_FIELD = `
 mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
@@ -94,7 +94,15 @@ float field(vec2 uv, vec2 res, float t) {
   vec3 rd = pose(normalize(vec3(s * 1.55, -6.0)));
 
   float glow = length(s - vec2(0.0, 0.05));
-  float bg = 0.2 * exp(-max(glow - 0.7, 0.0) * 2.1);
+  // Smoke, lit by the lamp that follows the pointer. It thins out towards
+  // the edges, so the hero dissolves into the page below it.
+  vec2 w = s * 0.55 + vec2(t * 0.03, -t * 0.05);
+  float smoke = fbm(w + 0.7 * vec2(fbm(w + t * 0.02), fbm(w + 5.2)));
+  vec2 lit = (uv - 0.5 - vec2(lamp.x, lamp.y) * 0.5) * res / min(res.x, res.y) * 2.0;
+  float pool = 0.34 * exp(-dot(lit, lit) * 0.9) + 0.42 * exp(-max(glow - 0.8, 0.0) * 1.5);
+  float bg = pool * smoothstep(0.25, 0.85, smoke) * smoothstep(0.0, 0.3, uv.y);
+  // Keep it thin behind the copy, which sits on the left on wide screens.
+  if (res.x > res.y * 1.1) bg = min(bg, mix(0.13, 1.0, smoothstep(0.42, 0.66, uv.x)));
 
   float d = 4.2;
   float h = 1.0;
@@ -121,7 +129,7 @@ float field(vec2 uv, vec2 res, float t) {
   } else {
     // Fake studio: a sky, a dark horizon and one hard strip light.
     float sky = smoothstep(-0.15, 0.7, r.y);
-    float strip = smoothstep(0.24, 0.12, abs(r.x + r.y * 0.35 - 0.42));
+    float strip = smoothstep(0.24, 0.12, abs(r.x + r.y * 0.35 - 0.3 - lamp.x * 0.35));
     float key = max(dot(n, normalize(vec3(-0.5, 0.8, 0.6))), 0.0);
     l = 0.1 + 0.36 * sky + 0.55 * strip + 0.3 * key * key;
     if (p.z < -0.14) {
