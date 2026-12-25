@@ -1,0 +1,29 @@
+.comm { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); margin-top: 26px; text-align: left; }
+.comm-list h4 { display: flex; align-items: center; gap: 10px; margin: 16px 0 8px; font-size: 1rem; font-weight: 500; letter-spacing: 0.04em; color: var(--link); }
+.comm-list section:first-child h4 { margin-top: 0; }
+.comm-list h4::before { content: ''; width: 8px; height: 8px; rotate: 45deg; background: var(--accent); }
+.comm-list h4::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.comm-list h4 span { order: 2; }
+.comm-list ul { display: grid; gap: 6px; }
+.comm-list button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 8px 14px; border: 1px solid var(--line); background: var(--raised); text-align: left; font-size: 1.1rem; overflow-wrap: anywhere; }
+.comm-list button:hover { border-color: var(--accent); }
+.comm-list small { color: var(--soft); }
+/* The tracked entry is inked in reverse, as in the game. */
+.comm-list [aria-pressed='true'] { background: var(--text); color: var(--paper); border-color: var(--text); }
+.comm-list [aria-pressed='true'] small { color: inherit; }
+
+.comm-detail { border: 1px solid var(--line); background: var(--raised); padding: 18px 20px 20px; }
+.comm-detail h3 { font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 600; line-height: 1.1; overflow-wrap: anywhere; }
+.comm-meta { color: var(--link); margin-top: 4px; }
+.comm-statement { margin: 14px 0 22px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 1.15rem; line-height: 1.45; overflow-wrap: anywhere; }
+.comm-detail a { display: inline-block; min-width: 9em; padding: 8px 20px; text-align: center; border-block: 1px solid var(--accent); font-size: 1.1rem; }
+.comm-detail a:hover { background: var(--accent); color: var(--on-accent); }
+.comm-side { align-self: start; position: sticky; top: 90px; }
+.comm-inline { display: none; }
+
+@media (max-width: 860px) {
+  .comm { grid-template-columns: minmax(0, 1fr); }
+  .comm-side { display: none; }
+  .comm-inline { display: block; margin-top: 6px; }
+  .comm-inline h3 { display: none; }
+}

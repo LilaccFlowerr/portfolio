@@ -5,9 +5,10 @@
 import { createSignal, For, Show } from 'solid-js'
 import { DitherShader } from '@/lib/dither'
 import '@fontsource-variable/newsreader/standard.css'
-import { CASES, type Case, type Exhibit } from '../data'
+import { CASES, COMMISSIONS, type Case, type Exhibit } from '../data'
 import { CITY_FIELD } from '../shaders/city'
 import { flip } from '../theme'
+import { Commissions } from './Commissions'
 import { Evidence } from './Evidence'
 import './CasePalace.css'
 
@@ -22,7 +23,7 @@ const ICONS: Record<Exhibit, string> = {
 
 const CORNER = 'M2 62V14C2 7 7 2 14 2h48M8 40V18c0-6 4-10 10-10h22M14 26c8 2 14-4 12-12-7-1-11 5-8 9 2 3 7 1 6-2M2 62c6-2 8-6 6-12M62 2c-2 6-6 8-12 6'
 
-const Corners = () => (
+export const Corners = () => (
   <For each={['tl', 'tr', 'bl', 'br']}>
     {(at) => (
       <svg class={`palace-corner palace-${at}`} viewBox="0 0 64 64" aria-hidden="true">
@@ -106,6 +107,8 @@ export const CasePalace = () => {
   const [index, setIndex] = createSignal(0)
   const [opened, setOpened] = createSignal<Record<string, number>>({})
   const tabs: HTMLButtonElement[] = []
+  const [all, setAll] = createSignal(false)
+  const total = COMMISSIONS.reduce((sum, set) => sum + set.repos.length, 0)
 
   const onKeyDown = (event: KeyboardEvent) => {
     const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key]
@@ -129,35 +132,45 @@ export const CasePalace = () => {
       <div class="palace">
         <Corners />
         <h2 class="palace-title">Case files</h2>
-        <div class="palace-medals" role="tablist" aria-label="Projects" onKeyDown={onKeyDown}>
-          <For each={CASES}>
-            {(file, i) => (
-              <button
-                ref={(el) => (tabs[i()] = el)}
-                type="button"
-                role="tab"
-                id={`tab-${file.id}`}
-                aria-label={file.name}
-                aria-controls="dossier"
-                aria-selected={index() === i()}
-                tabindex={index() === i() ? 0 : -1}
-                onClick={() => setIndex(i())}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d={ICONS[file.exhibit]} />
-                </svg>
-              </button>
-            )}
-          </For>
+        <div class="palace-views" role="group" aria-label="Case list">
+          <button type="button" aria-pressed={!all()} onClick={() => setAll(false)}>
+            Featured cases
+          </button>
+          <button type="button" aria-pressed={all()} onClick={() => setAll(true)}>
+            All commissions ({total})
+          </button>
         </div>
-        <Show when={CASES[index()]} keyed>
-          {(file) => (
-            <File
-              file={file}
-              opened={opened()[file.id] ?? 0}
-              onOpen={(count) => setOpened({ ...opened(), [file.id]: count })}
-            />
-          )}
+        <Show when={!all()} fallback={<Commissions />}>
+          <div class="palace-medals" role="tablist" aria-label="Projects" onKeyDown={onKeyDown}>
+            <For each={CASES}>
+              {(file, i) => (
+                <button
+                  ref={(el) => (tabs[i()] = el)}
+                  type="button"
+                  role="tab"
+                  id={`tab-${file.id}`}
+                  aria-label={file.name}
+                  aria-controls="dossier"
+                  aria-selected={index() === i()}
+                  tabindex={index() === i() ? 0 : -1}
+                  onClick={() => setIndex(i())}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={ICONS[file.exhibit]} />
+                  </svg>
+                </button>
+              )}
+            </For>
+          </div>
+          <Show when={CASES[index()]} keyed>
+            {(file) => (
+              <File
+                file={file}
+                opened={opened()[file.id] ?? 0}
+                onOpen={(count) => setOpened({ ...opened(), [file.id]: count })}
+              />
+            )}
+          </Show>
         </Show>
       </div>
     </section>

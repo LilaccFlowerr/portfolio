@@ -3,7 +3,7 @@ import { Activity } from './sections/Activity'
 import { CasePalace } from './sections/CasePalace'
 import { Closing } from './sections/Closing'
 import { Hero } from './sections/Hero'
-import { Suspect } from './sections/Suspect'
+import { SuspectPalace } from './sections/SuspectPalace'
 import { shift, toggleShift } from './theme'
 
 const App = () => (
@@ -31,7 +31,7 @@ const App = () => (
     <main>
       <Hero />
       <CasePalace />
-      <Suspect />
+      <SuspectPalace />
       <Activity />
     </main>
     <Closing />

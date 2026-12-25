@@ -112,8 +112,8 @@ export const QUESTIONS: { ask: string; answer: string; wary?: boolean }[] = [
     answer: 'Odd projects, good people, and whoever keeps renaming my variables. Leave a tip on GitHub.',
   },
   {
-    ask: 'So who is the cat?',
-    answer: 'What cat.',
+    ask: 'What happens on a full moon?',
+    answer: 'More commits than usual. No further comment.',
     wary: true,
   },
 ]
@@ -122,4 +122,53 @@ export const SIGHTINGS = [
   { when: '02:14', what: 'Seen pushing to dither-sdk', note: 'Commit message read "ok now it works".' },
   { when: '01:37', what: 'Opened an issue against themselves', note: 'Closed it four minutes later.' },
   { when: '23:58', what: 'Renamed one variable, twice', note: 'Went back to the first name.' },
+]
+
+/**
+ * Every public repository, for the Commissions list. Taken from GitHub on
+ * 25 December 2026; descriptions are the repositories' own.
+ */
+export interface Repo {
+  name: string
+  method?: string
+  seen: string
+  statement?: string
+}
+
+export const COMMISSIONS: { group: string; repos: Repo[] }[] = [
+  {
+    group: 'Shells and systems',
+    repos: [
+      { name: 'Dither-Dots', seen: 'Nov 2026', statement: 'A quickshell based on dither' },
+      { name: 'Nebula', method: 'QML', seen: 'Nov 2026' },
+      { name: 'GloamOS', method: 'Shell', seen: 'Nov 2026' },
+      { name: 'Nebula-shell', method: 'QML', seen: 'Jul 2026', statement: 'very WIP shell of mine' },
+    ],
+  },
+  {
+    group: 'Apps',
+    repos: [
+      { name: 'tapes-deck', method: 'Slint', seen: 'Dec 2026', statement: 'This is the repo for tapes-deck a gui wrapper for tapes-v2 by kismo' },
+      { name: 'Auralis', method: 'Kotlin', seen: 'Nov 2026' },
+      { name: 'Mira-player', method: 'QML', seen: 'Oct 2026', statement: 'This is my personal spotify thing <3' },
+      { name: 'Mira-Android', method: 'Kotlin', seen: 'Oct 2026' },
+    ],
+  },
+  {
+    group: 'Interfaces',
+    repos: [
+      { name: 'portfolio', method: 'TypeScript', seen: 'Dec 2026' },
+      { name: 'dither-slint', method: 'Rust', seen: 'Dec 2026' },
+    ],
+  },
+  {
+    group: 'Forks',
+    repos: [
+      { name: 'faugus-launcher-with-gui', seen: 'Dec 2026', statement: 'A simple and lightweight app for running Windows games using UMU-Launcher' },
+      { name: 'madewithslint', seen: 'Dec 2026', statement: 'This is the website repo listing awesome applications built with Slint' },
+      { name: 'featured-tapes', method: 'Shell', seen: 'Nov 2026', statement: 'A Hand-picked selection of tapes ( rices, dotfiles etc )' },
+      { name: 'vizr-fork', seen: 'Oct 2026', statement: 'Audio-reactive particle visualizer for the terminal, rendered as braille dots.' },
+      { name: 'caelestia-shell', method: 'QML', seen: 'Jul 2026', statement: '‼️ No waybar here ‼️' },
+    ],
+  },
 ]

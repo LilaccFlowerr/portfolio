@@ -1,0 +1,47 @@
+main > section.suspect-palace { max-width: none; padding: 96px clamp(12px, 4vw, 56px) 0; }
+
+.suspect-screen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-top: 30px; text-align: left; }
+.suspect-ledger { grid-column: 1; grid-row: 1; }
+.suspect-stage { grid-column: 2; grid-row: 1; }
+
+/* The cat stands in a palace window. */
+.suspect-arch { position: relative; width: min(100%, 400px); aspect-ratio: 4 / 5; margin-inline: auto; border-radius: 999px 999px 0 0; border: 1px solid var(--edge); outline: 1px solid var(--line); outline-offset: 7px; overflow: hidden; }
+.suspect-art { position: absolute; inset: 0; }
+
+.suspect-speech { margin-top: 20px; min-height: 7.4em; text-align: center; font-size: 1.15rem; line-height: 1.45; text-wrap: pretty; }
+.suspect-speech b { font-weight: 500; color: var(--link); }
+.suspect-speech .unsaid { opacity: 0; }
+
+.suspect-trust { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px 20px; }
+.suspect-trust strong { display: block; font-size: clamp(2rem, 3.4vw, 2.9rem); font-weight: 600; line-height: 1.1; }
+.suspect-trust p > span { color: var(--soft); font-style: italic; }
+.suspect-level { font-size: 3.4rem; line-height: 0.9; text-align: center; color: var(--link); }
+.suspect-level span { display: block; margin-bottom: 6px; font-size: 0.9rem; letter-spacing: 0.06em; }
+.suspect-meter { grid-column: 1 / -1; display: flex; gap: 6px; }
+.suspect-meter i { flex: 1; height: 5px; background: var(--line); transition: background-color 0.4s; }
+.suspect-meter [data-on='true'] { background: var(--accent); }
+
+.suspect-tabs { display: flex; gap: 26px; margin: 24px 0 14px; border-bottom: 1px solid var(--line); }
+.suspect-tabs button { padding: 6px 2px 8px; font-size: 1.1rem; color: var(--soft); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.suspect-tabs [aria-pressed='true'] { color: var(--text); border-color: var(--accent); }
+
+.suspect-rows { display: grid; gap: 10px; }
+.suspect-rows button { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 8px 16px; border: 1px solid var(--edge); border-radius: 4px; outline: 1px solid var(--line); outline-offset: -5px; background: var(--raised); text-align: left; font-size: 1.15rem; transition: translate 0.3s var(--out); }
+.suspect-rows button:hover:enabled { background: var(--accent); color: var(--on-accent); translate: 6px 0; }
+.suspect-rows button:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.suspect-rows button:disabled { color: var(--soft); font-style: italic; border-style: dashed; }
+.suspect-rows svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+.suspect-rows i { width: 10px; height: 10px; rotate: 45deg; border: 1px solid currentColor; }
+.suspect-rows [data-asked='true'] i { background: var(--accent); border-color: var(--accent); }
+
+.suspect-profile > div { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 12px; padding: 9px 4px; border-bottom: 1px solid var(--line); }
+.suspect-profile dt { color: var(--link); }
+.suspect-profile button { text-align: left; }
+
+@media (max-width: 860px) {
+  main > section.suspect-palace { padding-top: 64px; }
+  .suspect-screen { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .suspect-stage { grid-column: 1; grid-row: 1; }
+  .suspect-ledger { grid-row: 2; }
+  .suspect-arch { width: min(84%, 340px); aspect-ratio: 1; }
+}
