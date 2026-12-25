@@ -29,7 +29,7 @@ export const Closing = () => {
         <p class="story">Leave it on GitHub. The window is usually lit.</p>
         <div class="actions">
           <a class="btn btn-fill" href={GITHUB} target="_blank" rel="noreferrer">
-            <span>Report to Mvkweb</span>
+            <span>Report to LilaccFlowerr</span>
           </a>
           <button class="btn" type="button" onClick={toggleShift}>
             <span>{shift() === 'night' ? 'End the night shift' : 'Back to the night shift'}</span>

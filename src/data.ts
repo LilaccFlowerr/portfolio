@@ -2,7 +2,7 @@
  * Everything about you lives here. Only the GitHub links and dither-sdk are
  * real; the rest is placeholder copy to replace.
  */
-export const GITHUB = 'https://github.com/Mvkweb'
+export const GITHUB = 'https://github.com/LilaccFlowerr'
 
 export type Visual = 'moire' | 'galaxy' | 'contours' | 'tunnel' | 'ridgelines'
 
