@@ -195,6 +195,8 @@ main > section:not(.hero) { scroll-margin-top: -34px; }
 /* Hero */
 .hero { position: relative; min-height: 100svh; overflow: clip; display: flex; align-items: center; }
 .hero-watch { position: absolute; inset: 0; }
+.hero-aurora { position: absolute; inset: 0 0 auto; height: 68%; pointer-events: none; mix-blend-mode: screen; }
+html:not(.dark) .hero-aurora { mix-blend-mode: multiply; }
 .hero-wind {
   position: absolute;
   left: 70%;
@@ -465,6 +467,7 @@ main > section:not(.hero) { padding: clamp(80px, 11vw, 150px) clamp(16px, 4vw, 5
   .nav-extra { display: none; }
   .hero { flex-direction: column; align-items: stretch; }
   .hero-watch { inset: 56px 0 auto; height: 50svh; }
+  .hero-aurora { top: 56px; height: 46svh; }
   .hero-wind { left: 50%; top: calc(56px + 24svh); width: 44svh; max-width: 80vw; }
   .hero-time { left: 50%; bottom: auto; top: calc(56px + 50svh + 8px); }
   .hero-copy { margin-top: calc(50svh + 108px); padding: 0 16px 104px; }

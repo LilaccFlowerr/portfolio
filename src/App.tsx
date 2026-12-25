@@ -11,7 +11,6 @@ const App = () => (
         <span>izuuhh</span>
       </a>
       <nav aria-label="Sections">
-        <a href="#about">About</a>
         <a href="#favs">Favs</a>
         <a href="#cases">Projects</a>
         <a href="#github">GitHub</a>

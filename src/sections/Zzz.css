@@ -10,23 +10,6 @@ main > section.z-section { padding: 56px 16px 64px; max-width: 760px; }
 
 .z-panel { background: var(--z-ink); color: var(--z-paper); border: 3px solid var(--z-ink); border-radius: 30px; padding: 18px; box-shadow: 0 0 0 3px var(--z-lilac), 8px 10px 0 3px var(--z-pink); }
 
-.z-id { display: flex; gap: 14px; align-items: center; }
-.z-id img { border-radius: 50%; border: 4px solid var(--z-pink); }
-.z-id b { display: block; font-size: 2rem; font-weight: 900; font-style: italic; font-stretch: 122%; line-height: 1; }
-.z-id span { display: inline-block; margin-top: 6px; background: var(--z-lilac); color: var(--z-ink); border-radius: 99px; padding: 1px 12px; font-weight: 800; font-size: 0.8rem; }
-.z-facts { margin-top: 16px; display: grid; gap: 6px; }
-.z-facts > div { display: flex; gap: 12px; background: #241938; border-radius: 99px; padding: 6px 14px; font-size: 0.86rem; }
-.z-facts dt { color: var(--z-pink); font-weight: 900; min-width: 3.6em; }
-
-.z-chat { margin-top: 18px; max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; }
-.z-chat p { max-width: 85%; padding: 9px 15px; font-weight: 600; font-size: 0.95rem; line-height: 1.4; animation: z-pop 0.3s var(--out); }
-.z-them { align-self: flex-start; background: var(--z-paper); color: var(--z-ink); border-radius: 18px 18px 18px 4px; }
-.z-you { align-self: flex-end; background: var(--z-lilac); color: var(--z-ink); border-radius: 18px 18px 4px 18px; }
-@keyframes z-pop { from { transform: scale(0.7); opacity: 0; } }
-.z-replies { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
-.z-replies button { border: 2px solid var(--z-pink); border-radius: 99px; padding: 6px 14px; font-weight: 800; font-size: 0.85rem; }
-.z-replies button:active { background: var(--z-pink); color: var(--z-ink); }
-
 /* The stage: the name runs huge behind the thing. */
 .z-stage { position: relative; overflow: hidden; }
 .z-ghost { position: absolute; top: 10px; left: 14px; right: 0; white-space: nowrap; font-size: 3.9rem; font-weight: 900; font-style: italic; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.5px var(--z-lilac); }
@@ -80,5 +63,10 @@ main > section.z-section { padding: 56px 16px 64px; max-width: 760px; }
   .bar nav { gap: 11px; font-size: 0.8rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .z-tape > div, .z-chat p { animation: none; }
+  .z-tape > div { animation: none; }
+}
+
+.wordmark .wordmark-sub { display: block; margin-top: 0.3em; text-shadow: none; }
+@media (max-width: 860px) {
+  .hero .wordmark { font-size: 19vw; }
 }

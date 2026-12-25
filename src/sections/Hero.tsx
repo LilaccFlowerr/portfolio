@@ -1,4 +1,5 @@
 import { createSignal, onMount, Show } from 'solid-js'
+import { Aurora } from '@/components/dithercn/aurora'
 import { createFrameLoop, DitherShader } from '@/lib/dither'
 import { GITHUB } from '../data'
 import { createPointer } from '../pointer'
@@ -89,6 +90,22 @@ export const Hero = () => {
           watchCenter: narrow() ? [0.5, 0.56] : [0.7, 0.43],
           watchScale: narrow() ? 0.86 : 0.76,
         }}
+      />
+      {/* Screen on the dark theme, multiply on the light one: the sky colour drops out. */}
+      <Aurora
+        class="hero-aurora"
+        background={flip() ? '#ffffff' : '#000000'}
+        color={flip() ? '#b79cf0' : '#b58cff'}
+        tipColor="#ff9fcb"
+        height={0.55}
+        length={0.7}
+        curtains={3}
+        sway={1.4}
+        rays={7}
+        glow={1.6}
+        shimmer={0.35}
+        cell={3}
+        mask="bottom"
       />
       <div
         class="hero-wind"

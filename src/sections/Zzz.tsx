@@ -4,7 +4,7 @@
  */
 import { createSignal, For, Show } from 'solid-js'
 import '@fontsource-variable/newsreader/standard.css'
-import { CASES, COMMISSIONS, FETCH, GITHUB, QUESTIONS } from '../data'
+import { CASES, COMMISSIONS, GITHUB } from '../data'
 import { ago, createGit } from '../git'
 import { Cover } from './Covers'
 import './Plain.css'
@@ -20,63 +20,6 @@ const Tape = (props: { text: string }) => (
     </div>
   </div>
 )
-
-/** About me, as a chat: tap a question, get an answer. */
-const About = (props: { avatar: string }) => {
-  const [asked, setAsked] = createSignal<number[]>([])
-  let log!: HTMLDivElement
-  const ask = (i: number) => {
-    setAsked([...asked(), i])
-    queueMicrotask(() => log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' }))
-  }
-
-  return (
-    <section class="z-section" id="about">
-      <h2 class="z-head">About me</h2>
-      <div class="z-panel">
-        <div class="z-id">
-          <img src={props.avatar} alt="" width="76" height="76" />
-          <div>
-            <b>izuuhh</b>
-            <span>CS student</span>
-          </div>
-        </div>
-        <dl class="z-facts">
-          <For each={FETCH}>
-            {([label, value]) => (
-              <div>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            )}
-          </For>
-        </dl>
-        <div class="z-chat" ref={log} aria-live="polite">
-          <p class="z-them">Hi, I make Linux desktop stuff. Ask me something.</p>
-          <For each={asked()}>
-            {(i) => (
-              <>
-                <p class="z-you">{QUESTIONS[i]!.ask}</p>
-                <p class="z-them">{QUESTIONS[i]!.answer}</p>
-              </>
-            )}
-          </For>
-        </div>
-        <div class="z-replies">
-          <For each={QUESTIONS}>
-            {(question, i) => (
-              <Show when={!asked().includes(i())}>
-                <button type="button" onClick={() => ask(i())}>
-                  {question.ask}
-                </button>
-              </Show>
-            )}
-          </For>
-        </div>
-      </div>
-    </section>
-  )
-}
 
 /** One favourite at a time, picked like a character. */
 const Favourites = () => {
@@ -143,8 +86,6 @@ export const Zzz = () => {
 
   return (
     <>
-      <Tape text="ABOUT ME" />
-      <About avatar={git().profile.avatar} />
       <Tape text="FAVOURITES" />
       <Favourites />
       <Tape text="ALL PROJECTS" />
