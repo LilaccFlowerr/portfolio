@@ -7,11 +7,11 @@ import { DitherShader } from '@/lib/dither'
 import { FETCH, QUESTIONS } from '../data'
 import { say } from '../eggs'
 import { MOON_FIELD } from '../shaders/moon'
-import { flip, shift } from '../theme'
+import { flip } from '../theme'
 import { Corners } from './CasePalace'
 import './SuspectPalace.css'
 
-const OPENING = 'You have questions. I have until the coffee runs out.'
+const OPENING = 'Ask me something.'
 const TABS = ['Questions', 'Profile'] as const
 const clock = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
 
@@ -54,7 +54,7 @@ export const SuspectPalace = () => {
     <section class="suspect-palace" id="suspect">
       <div class="palace">
         <Corners />
-        <h2 class="palace-title">The suspect</h2>
+        <h2 class="palace-title">About me</h2>
 
         <div class="suspect-screen">
           <div class="suspect-stage">
@@ -75,7 +75,7 @@ export const SuspectPalace = () => {
                 {line()}
               </p>
               <p aria-hidden="true">
-                <b>izuuhh | Suspect:</b>{' '}
+                <b>izuuhh:</b>{' '}
                 {line().slice(0, shown())}
                 <span class="unsaid">{line().slice(shown())}</span>
               </p>
@@ -128,10 +128,6 @@ export const SuspectPalace = () => {
                     )}
                   </For>
                   <div>
-                    <dt>Theme</dt>
-                    <dd>{shift() === 'night' ? 'Night shift' : 'Morning after'}</dd>
-                  </div>
-                  <div>
                     <dt>Your time</dt>
                     <dd>{time()}</dd>
                   </div>
@@ -151,7 +147,7 @@ export const SuspectPalace = () => {
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                           <path d="M4 5h16v11H11l-5 4v-4H4ZM8 9h8M8 12h5" />
                         </svg>
-                        <span>{sealed(i()) ? `Sealed until trust ${i()}` : question.ask}</span>
+                        <span>{sealed(i()) ? `Answer the rest first` : question.ask}</span>
                         <i />
                       </button>
                     </li>

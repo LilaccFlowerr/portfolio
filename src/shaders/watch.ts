@@ -1,7 +1,7 @@
 /**
  * A silver pocket watch on a chain, raymarched one ray per dither cell.
  * Uniforms: handAngles (hour, minute, second in radians), watchPose
- * (tilt x, turn y, swing z), lamp (pointer, -1 to 1), flip (0 = night: light is ink, 1 = morning).
+ * (tilt x, turn y, swing z), lamp (pointer, -1 to 1), hour (0 to 24, moves the sky behind), flip (0 = night: light is ink, 1 = morning).
  */
 export const WATCH_FIELD = `
 mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
@@ -87,6 +87,57 @@ vec3 pose(vec3 v) {
   return v;
 }
 
+// Sun, moon, stars and a skyline. Returns how light the spot looks, 0 to 1.
+float skyline(float x, float seed, float w, out float id) {
+  id = floor(x / w);
+  float u = fract(x / w) - 0.5;
+  float r = hash21(vec2(id, seed));
+  return r + step(abs(u), 0.12) * step(0.72, hash21(vec2(id, seed + 2.0))) * 0.45;
+}
+
+float sky(vec2 uv, vec2 res, vec2 s, float t) {
+  float a = (hour - 6.0) / 12.0 * 3.14159265;
+  float day = smoothstep(-0.3, 0.45, sin(a));
+  float low = 1.0 - smoothstep(0.0, 0.5, abs(sin(a)));
+  float l = mix(0.03 + 0.12 * (1.0 - uv.y), 0.5 + 0.22 * (1.0 - uv.y), day);
+  // Morning and evening glow along the horizon.
+  l += low * 0.42 * exp(-max(uv.y - 0.12, 0.0) * 4.5);
+  l = mix(l, 0.92, day * flip);
+  vec2 cell = floor(uv * res);
+  float star = hash21(cell * 0.1373 + 3.7);
+  if (star > 0.994) l = mix(l, 0.6 + 0.4 * sin(t * 1.7 + star * 9000.0), (1.0 - day) * step(0.25, uv.y));
+
+  vec2 sun = s - vec2(-cos(a) * 0.98, sin(a) * 0.95 - 0.1);
+  float sr = length(sun) + step(sin(a), -0.3) * 9.0;
+  float rays = 0.5 + 0.5 * sin(atan(sun.y, sun.x) * 14.0 + t * 0.25);
+  l += day * (0.3 * exp(-max(sr - 0.17, 0.0) * 5.0) + 0.16 * rays * exp(-sr * 2.2));
+  if (sr < 0.17) l = mix(1.0, 0.45, flip);
+
+  vec2 moon = s - vec2(cos(a) * 0.98, -sin(a) * 0.95 - 0.1);
+  float mr = length(moon) + step(0.3, sin(a)) * 9.0;
+  l += (1.0 - day) * 0.22 * exp(-max(mr - 0.15, 0.0) * 6.0);
+  if (mr < 0.15 && length(moon - vec2(0.07, 0.05)) > 0.12) l = mix(0.96, l, day * 0.8);
+
+  float cloud = smoothstep(0.55, 0.8, fbm(vec2(uv.x * res.x / res.y * 2.0 + hour * 0.16 + t * 0.01, uv.y * 6.0)));
+  l = mix(l, mix(0.3, 0.95, day), cloud * 0.5 * smoothstep(0.3, 0.6, uv.y));
+
+  float x = (uv.x - 0.5) * res.x / res.y + 20.0;
+  for (int i = 0; i < 2; i++) {
+    float k = float(i);
+    float w = 0.075 + 0.02 * k;
+    float id;
+    float top = (0.15 - 0.075 * k) + 0.13 * skyline(x + k * 0.37, 5.0 + 31.0 * k, w, id);
+    if (uv.y < top) {
+      l = mix(mix(0.13, 0.04, k), mix(0.46, 0.27, k), day);
+      vec2 g = vec2((x + k * 0.37) / 0.019, uv.y / 0.026);
+      vec2 f = fract(g) - 0.5;
+      float lit = hash21(floor(g) + id * 7.3 + k);
+      if (lit > 0.74 && uv.y < top - 0.02 && abs(f.x) < 0.28 && abs(f.y) < 0.28) l = mix(l, 0.96, 1.0 - day);
+    }
+  }
+  return l;
+}
+
 float field(vec2 uv, vec2 res, float t) {
   vec2 s = (uv - watchCenter) * res / min(res.x, res.y) * 2.0 / watchScale;
   vec3 pivot = vec3(0.0, 3.4, 0.0);
@@ -94,15 +145,15 @@ float field(vec2 uv, vec2 res, float t) {
   vec3 rd = pose(normalize(vec3(s * 1.55, -6.0)));
 
   float glow = length(s - vec2(0.0, 0.05));
-  // Smoke, lit by the lamp that follows the pointer. It thins out towards
-  // the edges, so the hero dissolves into the page below it.
+  // Smoke, lit by the lamp that follows the pointer.
   vec2 w = s * 0.55 + vec2(t * 0.03, -t * 0.05);
   float smoke = fbm(w + 0.7 * vec2(fbm(w + t * 0.02), fbm(w + 5.2)));
   vec2 lit = (uv - 0.5 - vec2(lamp.x, lamp.y) * 0.5) * res / min(res.x, res.y) * 2.0;
-  float pool = 0.34 * exp(-dot(lit, lit) * 0.9) + 0.42 * exp(-max(glow - 0.8, 0.0) * 1.5);
-  float bg = pool * smoothstep(0.25, 0.85, smoke) * smoothstep(0.0, 0.3, uv.y);
-  // Keep it thin behind the copy, which sits on the left on wide screens.
-  if (res.x > res.y * 1.1) bg = min(bg, mix(0.13, 1.0, smoothstep(0.42, 0.66, uv.x)));
+  float pool = 0.2 * exp(-dot(lit, lit) * 0.9) + 0.18 * exp(-max(glow - 0.8, 0.0) * 1.5);
+  float shine = clamp(sky(uv, res, s, t) + pool * smoothstep(0.35, 0.85, smoke), 0.0, 1.0);
+  float bg = mix(shine, 1.0 - shine, flip) * smoothstep(0.0, 0.1, uv.y);
+  // Fade it out behind the copy, which sits on the left on wide screens.
+  if (res.x > res.y * 1.1) bg *= smoothstep(0.36, 0.64, uv.x);
 
   float d = 4.2;
   float h = 1.0;

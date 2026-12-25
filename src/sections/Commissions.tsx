@@ -7,9 +7,9 @@ const Detail = (props: { repo: Repo; class: string }) => (
   <div class={`comm-detail ${props.class}`}>
     <h3>{props.repo.name}</h3>
     <p class="comm-meta">
-      {[props.repo.method, `last seen ${props.repo.seen}`].filter(Boolean).join(' · ')}
+      {[props.repo.method, `updated ${props.repo.seen}`].filter(Boolean).join(' · ')}
     </p>
-    <p class="comm-statement">{props.repo.statement ?? 'No statement on file.'}</p>
+    <p class="comm-statement">{props.repo.statement ?? 'No description yet.'}</p>
     <a href={`${GITHUB}/${props.repo.name}`} target="_blank" rel="noreferrer">
       Go
     </a>

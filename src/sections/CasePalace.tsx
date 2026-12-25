@@ -46,9 +46,9 @@ const File = (props: { file: Case; opened: number; onOpen: (count: number) => vo
     if (count > props.opened) props.onOpen(count)
   }
   const clues = () => [
-    ['Motive', props.file.motive],
-    ['Method', props.file.method],
-    ['Verdict', props.file.verdict],
+    ['What is in it', props.file.motive],
+    ['Made with', props.file.method],
+    ['Where it is', props.file.verdict],
   ]
 
   return (
@@ -83,7 +83,7 @@ const File = (props: { file: Case; opened: number; onOpen: (count: number) => vo
                 when={i() < props.opened}
                 fallback={
                   <button type="button" onClick={() => props.onOpen(i() + 1)}>
-                    Sealed: turn the evidence, or tap to break the seal
+                    Turn the object to open this, or tap
                   </button>
                 }
               >
@@ -96,7 +96,7 @@ const File = (props: { file: Case; opened: number; onOpen: (count: number) => vo
 
       <Show when={props.file.href}>
         <a class="palace-source" href={props.file.href} target="_blank" rel="noreferrer">
-          Inspect the source
+          Open on GitHub
         </a>
       </Show>
     </article>
@@ -131,13 +131,13 @@ export const CasePalace = () => {
       />
       <div class="palace">
         <Corners />
-        <h2 class="palace-title">Case files</h2>
+        <h2 class="palace-title">Projects</h2>
         <div class="palace-views" role="group" aria-label="Case list">
           <button type="button" aria-pressed={!all()} onClick={() => setAll(false)}>
-            Featured cases
+            Favourites
           </button>
           <button type="button" aria-pressed={all()} onClick={() => setAll(true)}>
-            All commissions ({total})
+            Everything ({total})
           </button>
         </div>
         <Show when={!all()} fallback={<Commissions />}>

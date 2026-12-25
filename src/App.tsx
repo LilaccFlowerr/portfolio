@@ -1,9 +1,7 @@
 import { Eggs } from './eggs'
-import { Activity } from './sections/Activity'
-import { CasePalace } from './sections/CasePalace'
 import { Closing } from './sections/Closing'
 import { Hero } from './sections/Hero'
-import { SuspectPalace } from './sections/SuspectPalace'
+import { Zzz } from './sections/Zzz'
 import { shift, toggleShift } from './theme'
 
 const App = () => (
@@ -13,9 +11,10 @@ const App = () => (
         <span>izuuhh</span>
       </a>
       <nav aria-label="Sections">
-        <a href="#cases">Cases</a>
-        <a href="#suspect">Suspect</a>
-        <a href="#activity" class="nav-extra">Activity</a>
+        <a href="#about">About</a>
+        <a href="#favs">Favs</a>
+        <a href="#cases">Projects</a>
+        <a href="#github">GitHub</a>
       </nav>
       <button
         class="shift"
@@ -30,9 +29,7 @@ const App = () => (
     </header>
     <main>
       <Hero />
-      <CasePalace />
-      <SuspectPalace />
-      <Activity />
+      <Zzz />
     </main>
     <Closing />
     <Eggs />

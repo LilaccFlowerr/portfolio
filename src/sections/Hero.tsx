@@ -1,32 +1,52 @@
-import { createSignal, onMount } from 'solid-js'
+import { createSignal, onMount, Show } from 'solid-js'
 import { createFrameLoop, DitherShader } from '@/lib/dither'
 import { GITHUB } from '../data'
 import { createPointer } from '../pointer'
 import { WATCH_FIELD } from '../shaders/watch'
-import { flip, shift } from '../theme'
+import { flip } from '../theme'
 import { createTurn } from '../turn'
 
 const TAU = Math.PI * 2
 type V3 = readonly [number, number, number]
 
-const angles = (): V3 => {
+/** Hours of the day passed per radian of drag. */
+const HOURS_PER_TURN = 3
+
+const clock = () => {
   const now = new Date()
-  const s = now.getSeconds()
-  const m = now.getMinutes() + s / 60
-  return [(((now.getHours() % 12) + m / 60) / 12) * TAU, (m / 60) * TAU, (s / 60) * TAU]
+  return { hour: now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600, second: now.getSeconds() }
 }
+
+const wrap = (hour: number) => ((hour % 24) + 24) % 24
+
+const part = (hour: number) =>
+  hour < 6 ? 'night' : hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : hour < 22 ? 'evening' : 'night'
 
 export const Hero = () => {
   const [stage, setStage] = createSignal<HTMLElement>()
-  const [hands, setHands] = createSignal<V3>(angles())
+  const [now, setNow] = createSignal(clock())
   const [pose, setPose] = createSignal<V3>([0.1, -0.42, 0])
   const [narrow, setNarrow] = createSignal(false)
   const pointer = createPointer()
 
   let x = 0
   let y = 0
-  const turn = createTurn({ home: true })
+  const turn = createTurn()
   const [lamp, setLamp] = createSignal<readonly [number, number]>([0, 0])
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  const hour = () => wrap(now().hour + turn.angle() * HOURS_PER_TURN)
+  const moved = () => Math.abs(turn.angle()) > 0.03
+  const hands = (): V3 => [((hour() % 12) / 12) * TAU, (hour() % 1) * TAU, (now().second / 60) * TAU]
+  const label = () => {
+    const total = Math.floor(hour() * 60)
+    const two = (n: number) => String(n).padStart(2, '0')
+    return `${two(Math.floor(total / 60))}:${two(total % 60)}`
+  }
+  const jump = (hours: number) => {
+    turn.by(hours / HOURS_PER_TURN)
+    if (still()) turn.step(0)
+  }
 
   onMount(() => {
     const query = matchMedia('(max-width: 860px)')
@@ -42,10 +62,10 @@ export const Hero = () => {
       y += (pointer()[1] - y) * ease
       turn.step(delta)
       setLamp([x, y])
-      setHands(angles())
+      setNow(clock())
       setPose([
         0.1 - y * 0.24,
-        -0.42 + x * 0.55 + Math.sin(time * 0.5) * 0.09 - turn.angle(),
+        -0.42 + x * 0.55 + Math.sin(time * 0.5) * 0.09,
         Math.sin(time * 0.9) * 0.035 + x * 0.03,
       ])
     },
@@ -62,6 +82,7 @@ export const Hero = () => {
         palette={['--d0', '--d1', '--d2', '--d3']}
         uniforms={{
           handAngles: hands(),
+          hour: hour(),
           watchPose: pose(),
           lamp: lamp(),
           flip: flip(),
@@ -69,58 +90,49 @@ export const Hero = () => {
           watchScale: narrow() ? 0.86 : 0.76,
         }}
       />
-      <button
+      <div
         class="hero-wind"
-        type="button"
-        aria-label="Spin the watch"
+        role="slider"
+        tabindex="0"
+        aria-label="Time of day"
+        aria-valuemin={0}
+        aria-valuemax={23}
+        aria-valuenow={Math.floor(hour())}
+        aria-valuetext={`${label()}, ${part(hour())}`}
         data-held={turn.held()}
         {...turn.bind}
-        onClick={() => {
-          if (!turn.dragged()) turn.by(TAU)
+        onKeyDown={(event) => {
+          const way = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[event.key]
+          if (!way) return
+          event.preventDefault()
+          jump(way)
         }}
-      >
-        <span class="hint">Give it a spin</span>
-      </button>
+        onClick={() => {
+          if (!turn.dragged()) jump(6)
+        }}
+      />
+      <div class="hero-time">
+        <span>
+          <b>{label()}</b> {part(hour())}
+        </span>
+        <Show when={moved()} fallback={<em>Drag the watch to turn time</em>}>
+          <button type="button" onClick={() => jump(-turn.angle() * HOURS_PER_TURN)}>
+            Back to now
+          </button>
+        </Show>
+      </div>
       <div class="hero-copy">
-        <p class="slab">
-          <span>{shift() === 'night' ? 'Now on the night shift' : 'Off duty, allegedly'}</span>
-        </p>
-        <h1 class="wordmark">izuuhh</h1>
-        <p class="story">
-          {shift() === 'night'
-            ? 'The city is asleep. One window is still lit, and somebody up there keeps pushing commits.'
-            : 'The city is waking up. One desk is still warm, and nobody will say who pushed to main.'}
-        </p>
-        <div class="actions">
-          <a class="btn btn-fill" href="#cases">
-            <span>Open the case files</span>
+        <h1 class="wordmark">
+          izuuhh <span class="wordmark-sub">makes things</span>
+        </h1>
+        <p class="story">CS student. Linux desktops, small apps and UI components.</p>
+        <p class="links">
+          <a href="#cases">Projects</a>
+          <a href={GITHUB} target="_blank" rel="noreferrer">
+            GitHub
           </a>
-          <a class="btn" href={GITHUB} target="_blank" rel="noreferrer">
-            <span>GitHub</span>
-          </a>
-        </div>
+        </p>
       </div>
-      <Tape />
     </section>
-  )
-}
-
-const TAPE = ['Do not cross', 'Compile in progress', 'Five open leads', 'Handle pixels with care']
-
-const Tape = () => {
-  const run = () => (
-    <span>
-      {[...TAPE, ...TAPE].map((text) => (
-        <b>{text}</b>
-      ))}
-    </span>
-  )
-  return (
-    <div class="tape" aria-hidden="true">
-      <div>
-        {run()}
-        {run()}
-      </div>
-    </div>
   )
 }

@@ -1,7 +1,4 @@
-/**
- * Everything about you lives here. Only the GitHub links and dither-sdk are
- * real; the rest is placeholder copy to replace.
- */
+/** The copy. Project facts come from the repositories' own READMEs. */
 export const GITHUB = 'https://github.com/LilaccFlowerr'
 
 /** The object on the table for each case. Shaders live in shaders/evidence.ts. */
@@ -23,99 +20,81 @@ export interface Case {
 export const CASES: Case[] = [
   {
     id: '001',
-    name: 'dither-sdk',
-    hook: 'Every gradient in the city went missing overnight. Only dots were left.',
-    motive: 'Smooth was getting boring.',
-    method: 'SolidJS, WebGL, TypeScript',
-    verdict: 'A component library that dithers everything it touches, this page included.',
+    name: 'Nebula',
+    hook: 'My own Hyprland desktop, made from scratch.',
+    motive: 'A bar with three islands, a launcher, a lockscreen, widgets and notifications.',
+    method: 'Quickshell, QML',
+    verdict: 'Still working on it.',
     stamp: 'Open',
-    exhibit: 'bayer',
-    caption: 'The murder weapon: a 4 by 4 Bayer matrix',
-    href: 'https://github.com/Mvkweb/dither-sdk',
+    exhibit: 'weight',
+    caption: 'A glass ball. Closest thing to a nebula I had.',
+    href: 'https://github.com/LilaccFlowerr/Nebula',
   },
   {
     id: '002',
-    name: 'Night tram',
-    hook: 'The last tram left at 00:41. Three witnesses say it never arrived.',
-    motive: 'Missed it once too often.',
-    method: 'TypeScript, open transit data',
-    verdict: 'A tiny departure board that tells you when to start running.',
+    name: 'tapes-deck',
+    hook: 'Switch between your dotfile setups with one click.',
+    motive: 'Browse setups and install new ones from a git repo. It is an app for tapes by kismo.',
+    method: 'Rust, Slint',
+    verdict: 'Out on GitHub.',
     stamp: 'Solved',
-    exhibit: 'tram',
-    caption: 'Scale model, headlights still on',
+    exhibit: 'handheld',
+    caption: 'Something with buttons, for the app with buttons.',
+    href: 'https://github.com/LilaccFlowerr/tapes-deck',
   },
   {
     id: '003',
-    name: 'Hush',
-    hook: 'A neighbour reported a noise. Then reported the lack of it.',
-    motive: 'Focus, or something close to it.',
-    method: 'Web Audio, Canvas',
-    verdict: 'A sound mixer where every slider is a kind of weather.',
-    stamp: 'Solved',
-    exhibit: 'radio',
-    caption: 'Radio, tuned to nothing in particular',
+    name: 'dither-slint',
+    hook: 'Dithered UI components for Slint.',
+    motive: 'Based on the dither work of Mvkweb, who let me do this.',
+    method: 'Rust, Slint',
+    verdict: 'Work in progress, more components coming.',
+    stamp: 'Open',
+    exhibit: 'bayer',
+    caption: 'A 4 by 4 Bayer matrix, the thing behind the dots.',
+    href: 'https://github.com/LilaccFlowerr/dither-slint',
   },
   {
     id: '004',
-    name: 'Paperweight',
-    hook: 'Four hundred notes, one desk, and nobody willing to confess to any of them.',
-    motive: 'Too many tabs called "todo".',
-    method: 'SQLite, Rust',
-    verdict: 'Notes that sink to the bottom when you stop opening them.',
-    stamp: 'Cold case',
-    exhibit: 'weight',
-    caption: 'Glass paperweight, found on top of everything',
+    name: 'Mira',
+    hook: 'My own desktop player for Spotify.',
+    motive: 'It uses your own Spotify developer app and needs Premium. There is an Android version too.',
+    method: 'Qt 6, QML',
+    verdict: 'Nine colour themes, light and dark.',
+    stamp: 'Solved',
+    exhibit: 'radio',
+    caption: 'A radio, for the music one.',
+    href: 'https://github.com/LilaccFlowerr/Mira-player',
   },
   {
     id: '005',
-    name: 'Small hours',
-    hook: 'Somebody has been stealing the time between two and four.',
-    motive: 'Suspect and victim are the same person.',
-    method: 'Luau, questionable maths',
-    verdict: 'A small game about staying awake. It is winning.',
+    name: 'GloamOS',
+    hook: 'A custom Arch ISO I am building.',
+    motive: 'The goal: the CachyOS kernel, an easy install and a game mode.',
+    method: 'archiso, Shell',
+    verdict: 'Only the base works so far.',
     stamp: 'Open',
-    exhibit: 'handheld',
-    caption: 'Handheld, still running when we got there',
+    exhibit: 'tram',
+    caption: 'A tram. Going somewhere, slowly.',
+    href: 'https://github.com/LilaccFlowerr/GloamOS',
   },
 ]
 
 /** Rows of the fastfetch card. Theme and local time are filled in live. */
 export const FETCH: [label: string, value: string][] = [
-  ['OS', 'Human, rolling release'],
-  ['Host', 'Desk by the window'],
-  ['Kernel', 'Caffeine 3.0'],
-  ['Shell', 'Black hoodie'],
-  ['Packages', '14 finished, 63 "almost"'],
-  ['Languages', 'TypeScript, GLSL, Rust, Luau'],
-  ['Memory', '3 songs on repeat / 16 GiB'],
+  ['OS', 'Arch Linux'],
+  ['Doing', 'CS student'],
+  ['Likes', 'Quickshell, animations'],
+  ['Writes', 'QML, Rust, TypeScript, Kotlin'],
 ]
 
-/** The interrogation. The last question unlocks once the others are asked. */
+/** The questions. The last one unlocks once the others are asked. */
 export const QUESTIONS: { ask: string; answer: string; wary?: boolean }[] = [
-  {
-    ask: 'What do you do?',
-    answer:
-      'I make interfaces that look like they were printed at three in the morning. Small tools, loud type, shaders that have no business running in a browser.',
-  },
-  {
-    ask: 'Why all the dots?',
-    answer:
-      'Smooth gradients have an alibi for everything. Dots are honest: up close you can see exactly how the trick works, and it still works.',
-  },
-  {
-    ask: 'Where were you at 3 am?',
-    answer: 'At my desk. Alone. The commit history will confirm it, in more detail than I would like.',
-    wary: true,
-  },
-  {
-    ask: 'What are you looking for?',
-    answer: 'Odd projects, good people, and whoever keeps renaming my variables. Leave a tip on GitHub.',
-  },
-  {
-    ask: 'What happens on a full moon?',
-    answer: 'More commits than usual. No further comment.',
-    wary: true,
-  },
+  { ask: 'What do you do?', answer: 'I study CS, and on the side I make Linux desktop stuff: shells and small apps.' },
+  { ask: 'Why all the dots?', answer: 'I like how dithering looks. So much that I made a component library for it.' },
+  { ask: 'Where were you at 3 am?', answer: 'Probably still fiddling with one animation.', wary: true },
+  { ask: 'Can I use your stuff?', answer: 'Sure, it is all on GitHub. Tell me if something breaks.' },
+  { ask: 'Anything else?', answer: 'Meow meow meow.' },
 ]
 
 export const SIGHTINGS = [
@@ -140,25 +119,25 @@ export const COMMISSIONS: { group: string; repos: Repo[] }[] = [
     group: 'Shells and systems',
     repos: [
       { name: 'Dither-Dots', seen: 'Nov 2026', statement: 'A quickshell based on dither' },
-      { name: 'Nebula', method: 'QML', seen: 'Nov 2026' },
-      { name: 'GloamOS', method: 'Shell', seen: 'Nov 2026' },
+      { name: 'Nebula', method: 'QML', seen: 'Nov 2026', statement: 'A Hyprland desktop made from scratch, with a Quickshell shell.' },
+      { name: 'GloamOS', method: 'Shell', seen: 'Nov 2026', statement: 'A custom Arch-based ISO. Only the base so far.' },
       { name: 'Nebula-shell', method: 'QML', seen: 'Jul 2026', statement: 'very WIP shell of mine' },
     ],
   },
   {
     group: 'Apps',
     repos: [
-      { name: 'tapes-deck', method: 'Slint', seen: 'Dec 2026', statement: 'This is the repo for tapes-deck a gui wrapper for tapes-v2 by kismo' },
+      { name: 'tapes-deck', method: 'Slint', seen: 'Dec 2026', statement: 'A GUI for tapes by kismo: switch between dotfile setups.' },
       { name: 'Auralis', method: 'Kotlin', seen: 'Nov 2026' },
       { name: 'Mira-player', method: 'QML', seen: 'Oct 2026', statement: 'This is my personal spotify thing <3' },
-      { name: 'Mira-Android', method: 'Kotlin', seen: 'Oct 2026' },
+      { name: 'Mira-Android', method: 'Kotlin', seen: 'Oct 2026', statement: 'The Android version of Mira.' },
     ],
   },
   {
     group: 'Interfaces',
     repos: [
-      { name: 'portfolio', method: 'TypeScript', seen: 'Dec 2026' },
-      { name: 'dither-slint', method: 'Rust', seen: 'Dec 2026' },
+      { name: 'portfolio', method: 'TypeScript', seen: 'Dec 2026', statement: 'This website.' },
+      { name: 'dither-slint', method: 'Rust', seen: 'Dec 2026', statement: 'Dithered UI components for Slint.' },
     ],
   },
   {

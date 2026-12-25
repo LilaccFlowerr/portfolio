@@ -1,0 +1,44 @@
+/* Top bar and hero without the slanted shapes, boxes and ornaments. */
+.bar { border-bottom: 0; }
+.bar .bar-mark { background: none; color: var(--text); clip-path: none; padding-right: 0; }
+
+.hero { padding-bottom: 0; }
+.hero-copy { padding-bottom: 40px; }
+.hero-time { background: none; border: 0; padding: 0; }
+.wordmark-sub { display: block; font: italic 400 0.36em/1.1 var(--serif); letter-spacing: -0.01em; color: var(--link); }
+.hero-copy .links { display: flex; gap: 28px; font-size: 1.3rem; font-weight: 800; }
+.hero-copy .links a { pointer-events: auto; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 7px; }
+
+.projects h2 { color: var(--soft); font-size: 1rem; font-weight: 700; margin-bottom: 28px; }
+.projects h2 { margin-bottom: 8px; }
+.covers { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 12px; margin-top: 18px; }
+.cover { min-width: 0; }
+.cover:nth-child(1), .cover:nth-child(4), .cover:nth-child(5) { grid-column: 1 / -1; }
+.cover-art { position: relative; height: 230px; overflow: hidden; border-radius: 18px; touch-action: pan-y; cursor: grab; user-select: none; transition: transform 0.25s var(--out); }
+.cover:nth-child(1) .cover-art, .cover:nth-child(4) .cover-art, .cover:nth-child(5) .cover-art { height: 320px; }
+.cover-art:active { cursor: grabbing; }
+.cover-gl { position: absolute; inset: 0; }
+.cover a { display: block; margin-top: 10px; }
+.cover h3 { font-size: 1.35rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; overflow-wrap: anywhere; }
+.cover p { font-size: 0.88rem; color: var(--soft); line-height: 1.4; }
+.cover small { display: block; margin-top: 4px; font-size: 0.75rem; color: var(--link); }
+@media (min-width: 861px) {
+  .covers { grid-template-columns: repeat(6, 1fr); gap: 40px 18px; }
+  .cover:nth-child(n) { grid-column: span 2; }
+  .cover:nth-child(1), .cover:nth-child(2) { grid-column: span 3; }
+  .cover:nth-child(n) .cover-art { height: 340px; }
+}
+
+.projects-more { margin-top: 56px; }
+.projects-more summary { cursor: pointer; font-weight: 800; font-size: 1.1rem; margin-bottom: 18px; }
+.projects-more li { margin-bottom: 12px; }
+.projects-more a { display: block; font-weight: 800; }
+.projects-more span { display: block; color: var(--soft); font-size: 0.88rem; }
+
+.projects-git { margin-top: 110px; }
+.projects-me { display: flex; gap: 14px; align-items: center; margin-bottom: 48px; font-size: 0.9rem; }
+.projects-me img { border-radius: 50%; }
+.projects-me b { display: block; font-size: 1.4rem; font-weight: 900; }
+.projects-git li { margin-top: 18px; }
+.projects-git em { display: block; font-family: var(--serif); font-size: 1.2rem; line-height: 1.35; }
+.projects-git small { color: var(--soft); }

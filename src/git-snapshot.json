@@ -1,0 +1,710 @@
+{
+  "profile": {
+    "avatar": "https://avatars.githubusercontent.com/u/156597333?v=4",
+    "followers": 11,
+    "repos": 17
+  },
+  "total": 396,
+  "commits": [
+    {
+      "repo": "LilaccFlowerr/portfolio",
+      "message": "Add the commissions list and rebuild the suspect screen",
+      "date": "2026-12-25T19:33:35.000+01:00",
+      "sha": "2b12787",
+      "url": "https://github.com/LilaccFlowerr/portfolio/commit/2b12787ee4a4808fa25d14a81921fead81126634"
+    },
+    {
+      "repo": "LilaccFlowerr/portfolio",
+      "message": "Rebuild the case files as a framed dossier",
+      "date": "2026-12-25T18:03:08.000+01:00",
+      "sha": "3b970c6",
+      "url": "https://github.com/LilaccFlowerr/portfolio/commit/3b970c65e83336f547ff0a178150c0230d993d52"
+    },
+    {
+      "repo": "LilaccFlowerr/portfolio",
+      "message": "Stop tracking local editor config",
+      "date": "2026-12-25T17:00:59.000+01:00",
+      "sha": "d6b2a1f",
+      "url": "https://github.com/LilaccFlowerr/portfolio/commit/d6b2a1fba295cb574e6c5160f2e21f1a8ab3d131"
+    },
+    {
+      "repo": "LilaccFlowerr/portfolio",
+      "message": "Rework sections and theme switch",
+      "date": "2026-12-25T16:57:36.000+01:00",
+      "sha": "a7cbac8",
+      "url": "https://github.com/LilaccFlowerr/portfolio/commit/a7cbac833a438e9e1f6f84ea29e00e0f09738653"
+    },
+    {
+      "repo": "LilaccFlowerr/portfolio",
+      "message": "Fix Pages deploy and GitHub links",
+      "date": "2026-12-25T15:20:02.000+01:00",
+      "sha": "430a96b",
+      "url": "https://github.com/LilaccFlowerr/portfolio/commit/430a96b1eb0e89e014d0e8556d64359de1e7eb43"
+    },
+    {
+      "repo": "LilaccFlowerr/portfolio",
+      "message": "Deploy to GitHub Pages",
+      "date": "2026-12-25T15:13:18.000+01:00",
+      "sha": "397aac8",
+      "url": "https://github.com/LilaccFlowerr/portfolio/commit/397aac8602295d185d0f040a6a76dc70e4f5c5dc"
+    },
+    {
+      "repo": "LilaccFlowerr/portfolio",
+      "message": "initial commit",
+      "date": "2026-12-25T15:11:56.000+01:00",
+      "sha": "b610469",
+      "url": "https://github.com/LilaccFlowerr/portfolio/commit/b6104695d234161b2bffe7fd20eef013559d3274"
+    },
+    {
+      "repo": "slint-ui/madewithslint",
+      "message": "Add dither-slint, a dithered component library (#24)",
+      "date": "2026-12-23T13:09:42.000+01:00",
+      "sha": "f4a02ef",
+      "url": "https://github.com/slint-ui/madewithslint/commit/f4a02ef75ec957637a71c8c6982263cb0fca518d"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "fix: update ab_glyph to match owned_ttf_parser 0.25.3",
+      "date": "2026-12-20T20:32:08.000+01:00",
+      "sha": "a4dd730",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/a4dd7306c94e1e42f8d6d2e92cf06ba67363c9a7"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "chore: update yanked dependencies in Cargo.lock",
+      "date": "2026-12-20T20:28:25.000+01:00",
+      "sha": "6e216a1",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/6e216a148bc98224651fc776347e2a24b431cc93"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat!: split the engine into install groups",
+      "date": "2026-12-20T20:27:26.000+01:00",
+      "sha": "a0efcf6",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/a0efcf62d5540a804e8de7e673d1e1eb2144dce0"
+    },
+    {
+      "repo": "Dither-shell/blueprints",
+      "message": "Sync widget catalog with Arctic main",
+      "date": "2026-12-14T20:47:15.000+01:00",
+      "sha": "fb4acf5",
+      "url": "https://github.com/Dither-shell/blueprints/commit/fb4acf51f50ab9d04b1790446f0062ed2c34a8ec"
+    },
+    {
+      "repo": "LilaccFlowerr/tapes-deck",
+      "message": "Feat/empty state (#17)",
+      "date": "2026-12-06T14:15:51.000+01:00",
+      "sha": "296feff",
+      "url": "https://github.com/LilaccFlowerr/tapes-deck/commit/296feffc17e7e1aad4067683ed9a449a4a21f3da"
+    },
+    {
+      "repo": "LilaccFlowerr/tapes-deck",
+      "message": "Feat/empty state (#14)",
+      "date": "2026-11-23T20:29:25.000+01:00",
+      "sha": "3fbc372",
+      "url": "https://github.com/LilaccFlowerr/tapes-deck/commit/3fbc372844e4334656db8bfc9ab4dae413646c57"
+    },
+    {
+      "repo": "LilaccFlowerr/tapes-deck",
+      "message": "Feat/empty state (#13)",
+      "date": "2026-11-23T18:30:58.000+01:00",
+      "sha": "1ca4f76",
+      "url": "https://github.com/LilaccFlowerr/tapes-deck/commit/1ca4f76b0d53415167e93ebe5a84c8b99aff23ea"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "add copy paste",
+      "date": "2026-11-23T14:06:10.000+01:00",
+      "sha": "05f427f",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/05f427fcbce9d3a3a3c2133b616d2646955c5033"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: add tutorial for your own interactive motion thing",
+      "date": "2026-11-23T12:49:00.000+01:00",
+      "sha": "b45822f",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/b45822ff0586a9e29e6ce828cd891f92c09a5bfc"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: docs change drastically",
+      "date": "2026-11-23T12:30:38.000+01:00",
+      "sha": "f0a4184",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/f0a4184b9d2f08be954f2008118e660dda9e9245"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "version bump",
+      "date": "2026-11-22T22:48:45.000+01:00",
+      "sha": "134583a",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/134583ac7116f32ee05d5ef0ba64b0b025da1d3d"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "fix: change the sidebar layout",
+      "date": "2026-11-22T22:45:04.000+01:00",
+      "sha": "4b919f5",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/4b919f51df65ed34cc32aab14c6773e23da0f778"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: add te last port stuff, change the docs",
+      "date": "2026-11-22T22:40:44.000+01:00",
+      "sha": "45fb699",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/45fb699119a2258d05be51e8cc557e465774194a"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "add treemap",
+      "date": "2026-11-22T20:35:37.000+01:00",
+      "sha": "5080bf0",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/5080bf0dce637cc57ffd65750f9fbe27a997a06c"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: change the astro  setup, add logos add scroll to image",
+      "date": "2026-11-22T20:15:47.000+01:00",
+      "sha": "ce3c1f4",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/ce3c1f4bbf80a1ae94777e28415e2ae62d1b9931"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "fix: unmentioned numbers are mentioned now",
+      "date": "2026-11-22T19:39:32.000+01:00",
+      "sha": "39f668d",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/39f668d32bbfb5f1b99c2d819380d9359d4eb985"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "fix: fixing some port issues",
+      "date": "2026-11-22T18:41:57.000+01:00",
+      "sha": "6ee0db3",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/6ee0db30cd01612c150553abe0e9806ba23a707a"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: add all the backgrounds",
+      "date": "2026-11-22T18:18:51.000+01:00",
+      "sha": "0faf394",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/0faf39459764f91786c7934c4898ae64edf515f6"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: add more backgrounds",
+      "date": "2026-11-22T16:01:55.000+01:00",
+      "sha": "c88a5a6",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/c88a5a64b94c42036a08830c348bff7a27755f34"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: added 5 more backgrounds, changed the docs paging",
+      "date": "2026-11-22T15:51:07.000+01:00",
+      "sha": "696b6fd",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/696b6fd2561426da75a8e3e9b030ae0de448324f"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "add aurora, smoke, silk and others",
+      "date": "2026-11-22T15:35:18.000+01:00",
+      "sha": "f39412b",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/f39412b5719d9d27aa54b005fdedc6d4254dd105"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: rolling numbers",
+      "date": "2026-11-22T15:16:01.000+01:00",
+      "sha": "71fd00c",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/71fd00c54cc5dd1212c6413e7c35aee58a16f6a9"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: sparkline, statcard, uptimebar",
+      "date": "2026-11-22T14:55:33.000+01:00",
+      "sha": "14ed322",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/14ed322b48d6e7107188ef934c2d7505a0bff237"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "added sparkline, add stat card",
+      "date": "2026-11-22T12:01:39.000+01:00",
+      "sha": "4058464",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/4058464c3868dfd259c2f6c6121e276313b8054f"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "version bump",
+      "date": "2026-11-21T22:45:14.000+01:00",
+      "sha": "7cf4e45",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/7cf4e451d5de249df9cfe3fe6d618cd57813524e"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: make the docs prettier",
+      "date": "2026-11-21T21:06:35.000+01:00",
+      "sha": "df086cd",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/df086cddf021544b2221e635222dcbce0bde39dc"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "github pages fix",
+      "date": "2026-11-21T20:56:35.000+01:00",
+      "sha": "72128c2",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/72128c2ace135a0911319ed6f618d073e694ba79"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "readme docs addition",
+      "date": "2026-11-21T20:54:33.000+01:00",
+      "sha": "bc2bc16",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/bc2bc1643164c695e0e0694cb2884dbc38047f3c"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "put docs live",
+      "date": "2026-11-21T20:38:41.000+01:00",
+      "sha": "e9def59",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/e9def5919417e768157c9aaac25d57dbfa875df4"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "meow",
+      "date": "2026-11-21T20:34:10.000+01:00",
+      "sha": "e1cb80e",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/e1cb80e13c463c30482a542af1f236488df61493"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "version bump",
+      "date": "2026-11-20T23:14:42.000+01:00",
+      "sha": "7cc077a",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/7cc077a4e131d76ecd77c05f581edf8d9bcb51a1"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "Merge pull request #8 from LilaccFlowerr/feat/interface",
+      "date": "2026-11-20T22:59:01.000+01:00",
+      "sha": "5a56d62",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/5a56d62bb7804885668d9104926de2d4e1379046"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: docs addition for sliders",
+      "date": "2026-11-20T22:58:23.000+01:00",
+      "sha": "f4882ee",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/f4882eeef3c5c11773208ab490c0ed3e353f9245"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "Merge remote-tracking branch 'origin/main' into feat/interface",
+      "date": "2026-11-20T22:50:35.000+01:00",
+      "sha": "394e3c6",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/394e3c667cc7e31fb0a28fba8d569d16cb7db519"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: add skeleton and empty state",
+      "date": "2026-11-20T22:47:34.000+01:00",
+      "sha": "dc9667d",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/dc9667da36cfc7b456dfef90ef0dba36b96ed58b"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "Merge pull request #6 from LilaccFlowerr/feat/dither-switch",
+      "date": "2026-11-20T22:30:12.000+01:00",
+      "sha": "e16d9d8",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/e16d9d87fa23426f963ee2d69abc7a74d954f668"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "Merge pull request #7 from LilaccFlowerr/feat/dither-slider",
+      "date": "2026-11-20T22:29:47.000+01:00",
+      "sha": "9be57ba",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/9be57ba9646311bec4a0b1edc3a88337f023897b"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: added loading indicator",
+      "date": "2026-11-20T15:11:35.000+01:00",
+      "sha": "c12a376",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/c12a37605e7a88e1376f968c288399460b603542"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: add avatars",
+      "date": "2026-11-20T14:43:27.000+01:00",
+      "sha": "b6945c7",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/b6945c7e07c5f40a2e0aac8814068af199babd62"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: add dropdown, change the docs ui",
+      "date": "2026-11-20T13:59:20.000+01:00",
+      "sha": "593f1dc",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/593f1dc98ba4902f67b4f962fb357ca4024ce27f"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "Merge pull request #5 from LilaccFlowerr/feat/interface",
+      "date": "2026-11-20T13:31:59.000+01:00",
+      "sha": "5ae6421",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/5ae64219ce5a7235ec42b1a141fdafa115477493"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "Merge branch 'main' into feat/interface",
+      "date": "2026-11-20T13:27:45.000+01:00",
+      "sha": "f6b2402",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/f6b2402fbc2458abbac344139c0363de4f646351"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "added input, slider",
+      "date": "2026-11-20T13:14:01.000+01:00",
+      "sha": "94e5225",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/94e5225dd7ca8e51cbf61aa396d8f40692992b46"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "Merge pull request #4 from LilaccFlowerr/feat/dither-tabs",
+      "date": "2026-11-20T13:13:56.000+01:00",
+      "sha": "8f6b6cc",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/8f6b6ccb11215828ebe63720213f6c4aa9826b98"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "added switches",
+      "date": "2026-11-20T11:46:56.000+01:00",
+      "sha": "f412fa6",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/f412fa6ab6892337ad484f3214c9a36daf706925"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "fix: docs bugs fixed, rendering engine fixes and added a divider docs and component",
+      "date": "2026-11-20T11:37:38.000+01:00",
+      "sha": "22b4ab7",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/22b4ab73e59d74454726eb671e9f8aae99030950"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "fix: docs thing",
+      "date": "2026-11-20T11:04:25.000+01:00",
+      "sha": "6cf4f55",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/6cf4f553c40d49434df8a08eb0593be12ec95c76"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "fix: docs additions",
+      "date": "2026-11-20T11:02:55.000+01:00",
+      "sha": "4806c89",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/4806c89b66327235f8ccd30bd7b96974e92a2799"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: made a proper docs (this is a big one)",
+      "date": "2026-11-20T10:56:43.000+01:00",
+      "sha": "a865646",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/a865646b9b098032ed832d18527c2a23f92d2209"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: add make your own dither engine, add examples",
+      "date": "2026-11-20T09:43:32.000+01:00",
+      "sha": "61b02ef",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/61b02ef1dbd2023960031ab7c8d456e6e0f0e431"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "bump version",
+      "date": "2026-11-19T21:33:18.000+01:00",
+      "sha": "e747bbc",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/e747bbc90624b0d2a4b9a7149824530b9de89ad7"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: card and profile components",
+      "date": "2026-11-19T21:32:40.000+01:00",
+      "sha": "bacd99b",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/bacd99bcf969aa56aeb47eeace3e693e4b30a7d9"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: engine almost completely ported",
+      "date": "2026-11-19T21:19:31.000+01:00",
+      "sha": "de05e9b",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/de05e9b0800e34a1bc6505f8afe5807e00d1a8d2"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "bump version to 0.2.0",
+      "date": "2026-11-19T20:44:11.000+01:00",
+      "sha": "50b4c55",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/50b4c55e42ce71a5567b32d9116881015114d0ef"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "Merge pull request #3 from LilaccFlowerr/feat/dither-button",
+      "date": "2026-11-19T20:42:15.000+01:00",
+      "sha": "221cdb2",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/221cdb249aba8596f31af530e9f802f10fe44227"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: made a gallery, README.md refactor",
+      "date": "2026-11-19T20:41:49.000+01:00",
+      "sha": "8df3756",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/8df3756cc400e5dff6e2271850fd0442cd414c6b"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: motion, image etc",
+      "date": "2026-11-19T20:41:22.000+01:00",
+      "sha": "5acebe0",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/5acebe01036bfa9c35279420e266d28b9fe28530"
+    },
+    {
+      "repo": "futurekismo-oss/featured-tapes",
+      "message": "Merge pull request #11 from futurekismo-oss/feat/tapes-dependencies",
+      "date": "2026-11-19T20:17:35.000+01:00",
+      "sha": "d432d63",
+      "url": "https://github.com/futurekismo-oss/featured-tapes/commit/d432d63919d4465504ec1aecfd9c39ebb6c46f2e"
+    },
+    {
+      "repo": "futurekismo-oss/featured-tapes",
+      "message": "Merge pull request #10 from futurekismo-oss/noctalia-libre",
+      "date": "2026-11-19T18:48:44.000+01:00",
+      "sha": "5118de7",
+      "url": "https://github.com/futurekismo-oss/featured-tapes/commit/5118de72ad7ea40e3cf6efbee0e841a9f17dcad8"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: buttons lively",
+      "date": "2026-11-19T18:25:15.000+01:00",
+      "sha": "c6cb720",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/c6cb720941aa3a1610ebd48f593f0843a0cf85c2"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: dither button",
+      "date": "2026-11-19T18:22:26.000+01:00",
+      "sha": "7daa95f",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/7daa95f519bff42c0bc333b1648a6feb455865a4"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: fill layers, oklab mix and palette",
+      "date": "2026-11-19T18:22:23.000+01:00",
+      "sha": "5427105",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/5427105d7120520db6fdc097f165c442bb794b14"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "chore: gpl license in cargo.toml and readme usage",
+      "date": "2026-11-19T18:10:28.000+01:00",
+      "sha": "39b2cd1",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/39b2cd15101cf9ec42138120199e137b664b1a24"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "Merge pull request #2 from LilaccFlowerr/feat/dither-port",
+      "date": "2026-11-19T18:08:33.000+01:00",
+      "sha": "731f952",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/731f952ec794b1a1b6bfd406ede54369eb9679ed"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "chore: cargo update",
+      "date": "2026-11-19T18:06:28.000+01:00",
+      "sha": "b237c2d",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/b237c2dc376921155139b08a9296008544fc1882"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: add dither gradient and slint engine bridge",
+      "date": "2026-11-19T18:03:00.000+01:00",
+      "sha": "1e7c827",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/1e7c827cf52493557231e69d23d946f3a7705e1b"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: add color, motion, pattern and PNG export",
+      "date": "2026-11-19T17:21:48.000+01:00",
+      "sha": "b892e0b",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/b892e0b895ae0ace5a7f564626f7e228a3599bf5"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: fill tiles, ramp and bloom levels",
+      "date": "2026-11-19T17:08:22.000+01:00",
+      "sha": "fcd1cb9",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/fcd1cb9ebd91a126be06e68a88c8fbb22f45605a"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: svg export",
+      "date": "2026-11-19T17:01:45.000+01:00",
+      "sha": "87d2c38",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/87d2c389eff61dad4be68a3133722d6555b5f25c"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: diffuse added",
+      "date": "2026-11-19T16:41:16.000+01:00",
+      "sha": "37ed424",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/37ed424e725c9fb05536e42488b7ec957de0bd7a"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "Change license from MIT to GPL 3.0",
+      "date": "2026-11-19T15:53:44.000+01:00",
+      "sha": "eef7313",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/eef7313cf0507424ee9821b2c1b67994fc7c7e04"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "Merge pull request #1 from LilaccFlowerr/feat/dither-port",
+      "date": "2026-11-19T15:46:13.000+01:00",
+      "sha": "9e4e535",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/9e4e535b3c6c04bf80e6d9e067a0ecd46b3ba16a"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "chore: remove gallery example",
+      "date": "2026-11-19T15:44:54.000+01:00",
+      "sha": "712da7a",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/712da7a550f4b9cab4fb0898b00567658fa74c8b"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: dither engine with bayer and blue noise matrices",
+      "date": "2026-11-19T15:44:44.000+01:00",
+      "sha": "1d53124",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/1d53124eb5ab48a7da3b386085aac0fc47d73135"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "docs: readme refactor",
+      "date": "2026-11-19T15:27:13.000+01:00",
+      "sha": "c5922ac",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/c5922aca538a862290d69ca04008561a0f6ba4f1"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "feat: first scaffold and empty project",
+      "date": "2026-11-19T14:30:00.000+01:00",
+      "sha": "614f3cd",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/614f3cdd63cb9bf67c44f5c77e3c71a37f212aaa"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "docs: readme",
+      "date": "2026-11-19T13:18:32.000+01:00",
+      "sha": "d27900d",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/d27900dd0589758c126bc16a76af02235bb655c5"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "chore: add lisence",
+      "date": "2026-11-19T13:18:09.000+01:00",
+      "sha": "6f29f65",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/6f29f653f65b591d1b8d8f0d5a4b8e8e6e7a6a91"
+    },
+    {
+      "repo": "LilaccFlowerr/dither-slint",
+      "message": "initial commit",
+      "date": "2026-11-19T13:17:02.000+01:00",
+      "sha": "6d4aab3",
+      "url": "https://github.com/LilaccFlowerr/dither-slint/commit/6d4aab34bb7f0836be4b2b62143fdc3726235833"
+    },
+    {
+      "repo": "futurekismo-oss/featured-tapes",
+      "message": "docs: added contributing.md (#8)",
+      "date": "2026-11-17T18:44:51.000+01:00",
+      "sha": "4b1b76a",
+      "url": "https://github.com/futurekismo-oss/featured-tapes/commit/4b1b76aad5f8e2db3b045211c6a9665cccb234d4"
+    },
+    {
+      "repo": "futurekismo-oss/featured-tapes",
+      "message": "fix(serapantinum): symlink binaries to ~/.tapes/bin instead of ~/.local/bin",
+      "date": "2026-11-16T20:57:42.000+01:00",
+      "sha": "0366519",
+      "url": "https://github.com/futurekismo-oss/featured-tapes/commit/03665194cb0de2a3f315afed2bbeba5308ae3485"
+    },
+    {
+      "repo": "futurekismo-oss/featured-tapes",
+      "message": "feat: added serpantinum setup (#6)",
+      "date": "2026-11-16T17:43:35.000+01:00",
+      "sha": "b891327",
+      "url": "https://github.com/futurekismo-oss/featured-tapes/commit/b891327e5ffb4a251f2aa8b75017f65db0416f06"
+    },
+    {
+      "repo": "LilaccFlowerr/tapes-deck",
+      "message": "chore: packaging version up",
+      "date": "2026-11-15T21:29:55.000+01:00",
+      "sha": "bc4b541",
+      "url": "https://github.com/LilaccFlowerr/tapes-deck/commit/bc4b541d83008b21ac387f70793780450d1f2ae4"
+    },
+    {
+      "repo": "LilaccFlowerr/tapes-deck",
+      "message": "build: bundle tapes-dotfiles 0.1.10-beta",
+      "date": "2026-11-15T21:22:41.000+01:00",
+      "sha": "7d09d41",
+      "url": "https://github.com/LilaccFlowerr/tapes-deck/commit/7d09d41c9a34221d19364cc66627685a7323f216"
+    },
+    {
+      "repo": "LilaccFlowerr/tapes-deck",
+      "message": "feat: own page for featured tapes",
+      "date": "2026-11-15T21:22:36.000+01:00",
+      "sha": "02a9dc1",
+      "url": "https://github.com/LilaccFlowerr/tapes-deck/commit/02a9dc1d4428673f386f41f91a28483ffbe510c1"
+    },
+    {
+      "repo": "LilaccFlowerr/tapes-deck",
+      "message": "feat: featured tapes from the featured-tapes repo",
+      "date": "2026-11-15T20:53:12.000+01:00",
+      "sha": "fee8eaa",
+      "url": "https://github.com/LilaccFlowerr/tapes-deck/commit/fee8eaa4d49e3fe6f07bf6580421a79825474a53"
+    },
+    {
+      "repo": "LilaccFlowerr/tapes-deck",
+      "message": "build: bundle tapes-dotfiles 0.1.9-beta",
+      "date": "2026-11-15T20:53:07.000+01:00",
+      "sha": "234d5a5",
+      "url": "https://github.com/LilaccFlowerr/tapes-deck/commit/234d5a5693db083c957a1aacc682ef438ddad8c8"
+    },
+    {
+      "repo": "LilaccFlowerr/tapes-deck",
+      "message": "chore: remove code comments",
+      "date": "2026-11-15T20:53:01.000+01:00",
+      "sha": "5b0617c",
+      "url": "https://github.com/LilaccFlowerr/tapes-deck/commit/5b0617c5fe82a39fc1bca4a2d351f2af59361c4c"
+    },
+    {
+      "repo": "futurekismo-oss/featured-tapes",
+      "message": "Recurse submodules added (#5)",
+      "date": "2026-11-15T20:32:19.000+01:00",
+      "sha": "47f27d0",
+      "url": "https://github.com/futurekismo-oss/featured-tapes/commit/47f27d0b335dc8acb86521870df82dab3f79422f"
+    },
+    {
+      "repo": "LilaccFlowerr/Nebula",
+      "message": "Merge pull request #7 from LilaccFlowerr/feat/widget-system",
+      "date": "2026-11-14T21:13:01.000+01:00",
+      "sha": "9749c30",
+      "url": "https://github.com/LilaccFlowerr/Nebula/commit/9749c30402b4e6712d0222c48b645fa357d0217e"
+    },
+    {
+      "repo": "LilaccFlowerr/Nebula",
+      "message": "chore: removed all unnessecary comments, removed soundtab.qml",
+      "date": "2026-11-14T21:11:40.000+01:00",
+      "sha": "3bb03ac",
+      "url": "https://github.com/LilaccFlowerr/Nebula/commit/3bb03ac326e6f7d8a2f22557f7ca2446f6285008"
+    },
+    {
+      "repo": "LilaccFlowerr/Nebula",
+      "message": "Merge pull request #6 from LilaccFlowerr/feat/widget-system",
+      "date": "2026-11-14T21:07:35.000+01:00",
+      "sha": "96d6f2d",
+      "url": "https://github.com/LilaccFlowerr/Nebula/commit/96d6f2d9dcdbf29aa46642fa36e08ef8e74b1357"
+    }
+  ]
+}

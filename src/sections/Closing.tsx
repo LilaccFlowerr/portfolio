@@ -26,18 +26,21 @@ export const Closing = () => {
         uniforms={{ cityShift: drift(), flip: flip() }}
       />
       <div class="closing-copy">
-        <Title>Got a tip?</Title>
-        <p class="story">Leave it on GitHub. The window is usually lit.</p>
+        <Title>Say hi</Title>
+        <p class="story">Find me on GitHub, or come hang out in the Nebula Discord.</p>
         <div class="actions">
           <a class="btn btn-fill" href={GITHUB} target="_blank" rel="noreferrer">
-            <span>Report to LilaccFlowerr</span>
+            <span>GitHub</span>
+          </a>
+          <a class="btn btn-fill" href="https://discord.gg/jwGwtg68qt" target="_blank" rel="noreferrer">
+            <span>Nebula Discord</span>
           </a>
           <button class="btn" type="button" onClick={toggleShift}>
-            <span>{shift() === 'night' ? 'End the night shift' : 'Back to the night shift'}</span>
+            <span>{shift() === 'night' ? 'Light mode' : 'Dark mode'}</span>
           </button>
         </div>
       </div>
-      <p class="fine">This page listens to your keyboard. Penguins may notice more than others.</p>
+      <p class="fine">Try typing "sl" somewhere on this page.</p>
     </footer>
   )
 }
