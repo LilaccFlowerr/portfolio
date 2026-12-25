@@ -1,0 +1,135 @@
+/**
+ * A silver pocket watch on a chain, raymarched one ray per dither cell.
+ * Uniforms: handAngles (hour, minute, second in radians), watchPose
+ * (tilt x, turn y, swing z), flip (0 = night: light is ink, 1 = morning).
+ */
+export const WATCH_FIELD = `
+mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+
+float ring(vec3 p, float R, float r) {
+  return length(vec2(length(p.xy) - R, p.z)) - r;
+}
+
+float disc(vec3 p, float r, float h, float b) {
+  vec2 d = vec2(length(p.xy) - r + b, abs(p.z) - h + b);
+  return min(max(d.x, d.y), 0.0) + length(max(d, 0.0)) - b;
+}
+
+float chainLink(vec3 p) {
+  p.y -= clamp(p.y, -0.075, 0.075);
+  return ring(p, 0.075, 0.027);
+}
+
+float chain(vec3 p) {
+  p.y -= 1.78;
+  vec3 a = p;
+  a.y -= 0.42 * max(floor(p.y / 0.42 + 0.5), 0.0);
+  vec3 b = p;
+  b.y -= 0.21;
+  b.y -= 0.42 * max(floor(b.y / 0.42 + 0.5), 0.0);
+  return min(chainLink(a), chainLink(b.zyx));
+}
+
+float watchMap(vec3 p) {
+  float d = disc(p, 1.0, 0.2, 0.13);
+  d = max(d, -disc(p - vec3(0.0, 0.0, 0.22), 0.85, 0.12, 0.01));
+  d = min(d, ring(p - vec3(0.0, 0.0, 0.15), 0.92, 0.07));
+  d = min(d, ring(p + vec3(0.0, 0.0, 0.2), 0.62, 0.03));
+  float stem = max(length(p.xz) - 0.09, abs(p.y - 1.06) - 0.12);
+  float teeth = cos(atan(p.z, p.x) * 14.0) * 0.012;
+  float crown = max(length(p.xz) - 0.17 - teeth, abs(p.y - 1.2) - 0.075);
+  d = min(d, min(stem, crown));
+  d = min(d, ring(p - vec3(0.0, 1.45, 0.0), 0.21, 0.04));
+  if (p.y > 1.4) d = min(d, chain(p));
+  return d;
+}
+
+float hand(vec2 p, float a, float len, float w) {
+  vec2 dir = vec2(sin(a), cos(a));
+  float along = clamp(dot(p, dir), -0.1, len);
+  float taper = mix(w, w * 0.45, clamp(along / len, 0.0, 1.0));
+  return length(p - dir * along) - taper;
+}
+
+float dial(vec2 p) {
+  float r = length(p);
+  float l = 0.9 - 0.1 * smoothstep(0.55, 0.85, r);
+  float a = atan(p.x, p.y);
+  float hour = floor(a / 0.5235988 + 0.5);
+  float at = hour * 0.5235988;
+  vec2 q = vec2(p.x * cos(at) - p.y * sin(at), p.x * sin(at) + p.y * cos(at));
+  float quarter = step(abs(mod(hour + 12.0, 3.0)), 0.1);
+  float mark = max(abs(q.x) - mix(0.017, 0.042, quarter), abs(q.y - 0.67) - mix(0.055, 0.1, quarter));
+  l = mix(l, 0.04, 1.0 - step(0.0, mark));
+  l = mix(l, 0.25, 1.0 - step(0.011, abs(r - 0.8)));
+  // The small window at six: a moon at night, a sun in the morning.
+  vec2 m = p - vec2(0.0, -0.33);
+  float w = length(m);
+  if (w < 0.2) {
+    l = 0.12;
+    float orb = length(m - vec2(0.0, 0.01)) - 0.11;
+    float bite = length(m - vec2(0.06, 0.05)) - 0.1;
+    float shape = mix(max(orb, -bite), orb, flip);
+    l = mix(l, 1.0, 1.0 - step(0.0, shape));
+  }
+  l = mix(l, 0.0, 1.0 - step(0.0, hand(p, handAngles.x, 0.4, 0.05)));
+  l = mix(l, 0.0, 1.0 - step(0.0, hand(p, handAngles.y, 0.64, 0.034)));
+  l = mix(l, 0.35, 1.0 - step(0.0, hand(p, handAngles.z, 0.7, 0.013)));
+  l = mix(l, 0.0, 1.0 - step(0.075, r));
+  l = mix(l, 1.0, 1.0 - step(0.03, r));
+  return l;
+}
+
+vec3 pose(vec3 v) {
+  v.xy = rot(watchPose.z) * v.xy;
+  v.xz = rot(watchPose.y) * v.xz;
+  v.yz = rot(watchPose.x) * v.yz;
+  return v;
+}
+
+float field(vec2 uv, vec2 res, float t) {
+  vec2 s = (uv - watchCenter) * res / min(res.x, res.y) * 2.0 / watchScale;
+  vec3 pivot = vec3(0.0, 3.4, 0.0);
+  vec3 ro = pose(vec3(0.0, 0.0, 6.0) - pivot) + pivot;
+  vec3 rd = pose(normalize(vec3(s * 1.55, -6.0)));
+
+  float glow = length(s - vec2(0.0, 0.05));
+  float bg = 0.2 * exp(-max(glow - 0.7, 0.0) * 2.1);
+
+  float d = 4.2;
+  float h = 1.0;
+  vec3 p = ro;
+  for (int i = 0; i < 64; i++) {
+    p = ro + rd * d;
+    h = watchMap(p);
+    if (h < 0.003 || d > 8.5) break;
+    d += h * 0.9;
+  }
+  if (h > 0.02) return bg;
+
+  vec2 e = vec2(0.004, 0.0);
+  vec3 n = normalize(vec3(
+    watchMap(p + e.xyy) - watchMap(p - e.xyy),
+    watchMap(p + e.yxy) - watchMap(p - e.yxy),
+    watchMap(p + e.yyx) - watchMap(p - e.yyx)));
+  vec3 r = reflect(rd, n);
+  float l;
+  if (p.z > 0.05 && p.z < 0.13 && length(p.xy) < 0.845 && n.z > 0.8) {
+    l = dial(p.xy);
+    float glare = smoothstep(0.1, 0.0, abs(r.x * 0.8 + r.y - 0.42));
+    l = max(l, glare * 0.55);
+  } else {
+    // Fake studio: a sky, a dark horizon and one hard strip light.
+    float sky = smoothstep(-0.15, 0.7, r.y);
+    float strip = smoothstep(0.24, 0.12, abs(r.x + r.y * 0.35 - 0.42));
+    float key = max(dot(n, normalize(vec3(-0.5, 0.8, 0.6))), 0.0);
+    l = 0.1 + 0.36 * sky + 0.55 * strip + 0.3 * key * key;
+    if (p.z < -0.14) {
+      float a = atan(p.y, p.x);
+      l *= 0.72 + 0.28 * step(0.0, sin(length(p.xy) * 46.0 + sin(a * 12.0) * 1.6));
+    }
+  }
+  l = clamp(l, 0.0, 1.0);
+  return mix(max(l, 0.05), 1.0 - l * 0.93, flip);
+}
+`;
